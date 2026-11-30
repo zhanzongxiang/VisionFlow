@@ -1,5 +1,17 @@
 from __future__ import annotations
 
+import sys
+
+# A frozen, windowed EXE has no usable stdin/stdout. Dispatch file-IPC workers
+# before loading Qt or constructing the main application.
+if __name__ == "__main__" and len(sys.argv) == 3 and sys.argv[1] == "--visionflow-onmyoji-worker":
+    from onmyoji_worker import run_job
+    raise SystemExit(run_job(sys.argv[2]))
+
+if __name__ == "__main__" and len(sys.argv) == 3 and sys.argv[1] == "--visionflow-package-check":
+    from packaging_smoke import main as check_package
+    raise SystemExit(check_package(sys.argv[2]))
+
 import json
 import os
 import copy
@@ -9,7 +21,6 @@ import math
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import threading
 import time
@@ -21,6 +32,17 @@ from typing import Any, NamedTuple
 
 from capture_collection import CollectionPage
 from annotation_tool import AnnotationPage
+from image_color_tool import ColorPointEditor, ImageColorPage, ResolutionEditor
+from game_entry_ui import GameEntryPage
+from onmyoji_ui import OnmyojiPage
+from onmyoji_node_ui import OnmyojiNodeEditor
+from onmyoji_nodes import node_summary, node_title, normalize_task_node, run_task_node, task_node
+from onmyoji_catalog import TASKS as ONMYOJI_TASKS
+from onmyoji_schema import CATEGORY_NAMES as ONMYOJI_CATEGORIES
+from visual_rules import (
+    ResolutionMapping, find_color_pattern, match_in_region, validate_color_points,
+    validate_region, validate_resolution,
+)
 
 from PySide6.QtCore import QObject, QPoint, QPointF, QRect, QRectF, QSize, QSettings, QThread, QTimer, Qt, Signal, Slot
 from PySide6.QtGui import QAction, QBrush, QColor, QCloseEvent, QCursor, QFont, QFontDatabase, QIcon, QImage, QKeySequence, QPainter, QPainterPath, QPainterPathStroker, QPen, QPixmap, QPolygonF, QShortcut
@@ -772,6 +794,10 @@ QLineEdit:focus, QTextEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBo
 QLabel {
     color: #9eabb5;
 }
+QLabel#oasFieldHelp {
+    color: #93a7b2;
+    font-size: 11px;
+}
 QCheckBox {
     color: #c1ccd3;
 }
@@ -802,6 +828,11 @@ QGraphicsView#flowCanvas {
 }
 QScrollArea {
     background: transparent;
+    border: none;
+}
+QScrollArea#taskInspectorScroll,
+QScrollArea#annotationInspectorScroll {
+    background: #151e27;
     border: none;
 }
 QTextEdit#logView {
@@ -915,10 +946,10 @@ QWidget#navigationRail QLabel#navBrandMark {
     font-weight: 800;
 }
 QWidget#navigationRail QPushButton {
-    min-width: 36px;
-    max-width: 36px;
+    min-width: 0;
+    max-width: 16777215px;
     min-height: 36px;
-    max-height: 36px;
+    max-height: 16777215px;
     padding: 0;
     color: #82939d;
     background: transparent;
@@ -1196,6 +1227,435 @@ QWidget#appShell[density="compact"] QListWidget#taskList::item {
     padding-top: 5px;
     padding-bottom: 5px;
 }
+
+/* Product redesign: one calm workbench language across every workspace. */
+QMainWindow, QDialog {
+    background: #0f141a;
+    color: #dce5ed;
+}
+QWidget {
+    font-family: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 9pt;
+    letter-spacing: 0;
+}
+QWidget#appShell {
+    background: #0f141a;
+}
+QWidget#navigationRail {
+    background: #151b23;
+    border-right: 1px solid #2a3541;
+}
+QWidget#navigationRail QLabel#navBrandMark {
+    min-width: 32px;
+    min-height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+    color: #07111a;
+    background: #5ba8ff;
+    border-radius: 8px;
+    font-size: 11pt;
+    font-weight: 800;
+}
+QWidget#navigationRail QLabel#navBrandText {
+    color: #eef5fb;
+    font-size: 10pt;
+    font-weight: 700;
+}
+QWidget#navigationRail QLabel#navSectionLabel {
+    color: #728291;
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 12px 8px 4px;
+}
+QWidget#navigationRail QPushButton {
+    min-width: 0px;
+    max-width: 1000px;
+    min-height: 36px;
+    color: #aab8c4;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 0 10px;
+    text-align: left;
+}
+QWidget#navigationRail QPushButton:hover {
+    color: #f0f6fb;
+    background: #202b36;
+    border-color: #2e3d4b;
+}
+QWidget#navigationRail QPushButton:checked {
+    color: #ffffff;
+    background: #1d4f83;
+    border-color: #347fc5;
+    font-weight: 700;
+}
+QWidget#navigationRail QPushButton#navCollapseButton {
+    min-height: 30px;
+    color: #8d9dab;
+    background: #1a232c;
+    border-color: #2e3b47;
+    text-align: center;
+    padding: 0;
+}
+QWidget#navigationRail QPushButton#navCollapseButton:hover {
+    color: #edf5fb;
+    background: #24323e;
+}
+QWidget#navigationRail[collapsed="true"] QPushButton {
+    min-width: 36px;
+    max-width: 36px;
+    padding: 0;
+    text-align: center;
+}
+QWidget#navigationRail[collapsed="true"] QLabel#navSectionLabel {
+    max-height: 0;
+    padding: 0;
+}
+QWidget#navigationRail[collapsed="true"] QPushButton:checked {
+    border-left: 3px solid #5ba8ff;
+}
+QToolBar#mainToolbar {
+    min-height: 44px;
+    padding: 6px 14px;
+    spacing: 6px;
+    background: #171e27;
+    border-bottom: 1px solid #2a3541;
+}
+QToolBar#mainToolbar QLabel#appBrand {
+    color: #f2f7fb;
+    font-size: 10pt;
+    font-weight: 800;
+    padding: 0 5px 0 2px;
+}
+QToolBar#mainToolbar QLabel#workspaceContext {
+    color: #81909e;
+    padding: 0 10px;
+}
+QToolBar#mainToolbar QLabel#backendStatusBadge {
+    color: #9ce2bf;
+    background: #173328;
+    border: 1px solid #35694f;
+    border-radius: 12px;
+    padding: 4px 10px;
+}
+QToolBar#mainToolbar QToolButton,
+QToolBar#mainToolbar QPushButton {
+    min-height: 30px;
+    color: #c8d4df;
+    background: #1d2731;
+    border: 1px solid #34424f;
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+QToolBar#mainToolbar QToolButton:hover,
+QToolBar#mainToolbar QPushButton:hover {
+    color: #ffffff;
+    background: #273642;
+    border-color: #4a6172;
+}
+QToolBar#mainToolbar #runButton {
+    color: #07131b;
+    background: #5ba8ff;
+    border-color: #83bdff;
+    font-weight: 700;
+}
+QToolBar#mainToolbar #runButton:hover {
+    background: #78b8ff;
+}
+QToolBar#mainToolbar #stopButton,
+QPushButton#taskStopButton,
+QPushButton#taskStopAllButton {
+    color: #ffc0c5;
+    background: #321f27;
+    border-color: #74404d;
+}
+QToolBar#mainToolbar #stopButton:hover,
+QPushButton#taskStopButton:hover,
+QPushButton#taskStopAllButton:hover {
+    color: #ffe3e5;
+    background: #472932;
+    border-color: #a75b6d;
+}
+QToolBar#mainToolbar #recordMacroButton {
+    color: #f6d18f;
+    background: #302719;
+    border-color: #76572a;
+}
+QToolBar#mainToolbar #recordMacroButton:checked {
+    color: #fff7e8;
+    background: #9b642f;
+    border-color: #db9b54;
+}
+QStackedWidget#workspaceStack {
+    background: #0f141a;
+}
+QWidget#pageHeader,
+QWidget#flowHeader {
+    min-height: 58px;
+    max-height: 58px;
+    background: #121922;
+    border-bottom: 1px solid #2a3541;
+}
+QLabel#pageTitle {
+    color: #eef5fb;
+    font-size: 12pt;
+    font-weight: 800;
+}
+QLabel#pageSubtitle {
+    color: #82919f;
+    font-size: 8pt;
+}
+QLabel#pageCountBadge {
+    color: #b7d9ff;
+    background: #1b3655;
+    border: 1px solid #356b9e;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-weight: 700;
+}
+QPushButton {
+    min-height: 30px;
+    color: #d7e1e9;
+    background: #1d2731;
+    border: 1px solid #34424f;
+    border-radius: 6px;
+    padding: 5px 12px;
+}
+QPushButton:hover {
+    color: #ffffff;
+    background: #273642;
+    border-color: #4a6172;
+}
+QPushButton:pressed {
+    background: #15202a;
+}
+QPushButton:disabled {
+    color: #65727e;
+    background: #171e25;
+    border-color: #26313b;
+}
+QToolButton {
+    min-width: 30px;
+    min-height: 30px;
+    color: #c8d4df;
+    background: #1d2731;
+    border: 1px solid #34424f;
+    border-radius: 6px;
+    padding: 4px;
+}
+QToolButton:hover {
+    color: #ffffff;
+    background: #273642;
+    border-color: #4a6172;
+}
+QToolButton:checked {
+    color: #ffffff;
+    background: #1d4f83;
+    border-color: #5ba8ff;
+}
+QToolButton:disabled {
+    color: #65727e;
+    background: #171e25;
+    border-color: #26313b;
+}
+QLineEdit, QTextEdit, QPlainTextEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    min-height: 30px;
+    color: #e2ebf2;
+    background: #111820;
+    border: 1px solid #354452;
+    border-radius: 6px;
+    padding: 5px 9px;
+    selection-background-color: #2867a5;
+    selection-color: #ffffff;
+}
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus,
+QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border-color: #5ba8ff;
+    background: #14202b;
+}
+QComboBox QAbstractItemView {
+    color: #e2ebf2;
+    background: #1b252f;
+    border: 1px solid #3c4d5c;
+    selection-background-color: #2867a5;
+}
+QCheckBox {
+    color: #c5d1dc;
+    spacing: 8px;
+}
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #536575;
+    border-radius: 4px;
+    background: #111820;
+}
+QCheckBox::indicator:checked {
+    background: #347fc5;
+    border-color: #5ba8ff;
+}
+QListWidget, QTableWidget, QTextEdit#logView {
+    color: #cdd8e1;
+    background: #111820;
+    border: 1px solid #2f3e4b;
+    border-radius: 7px;
+    selection-background-color: #214f7f;
+    selection-color: #ffffff;
+    gridline-color: #263440;
+}
+QListWidget::item {
+    padding: 9px 10px;
+    border-radius: 5px;
+}
+QListWidget::item:hover {
+    background: #1b2732;
+}
+QListWidget::item:selected {
+    color: #ffffff;
+    background: #1d4f83;
+    border: 1px solid #347fc5;
+}
+QGroupBox {
+    color: #e1eaf1;
+    background: #151e27;
+    border: 1px solid #2f3e4b;
+    border-radius: 8px;
+    margin-top: 14px;
+    padding: 18px 14px 14px;
+    font-weight: 700;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    color: #e1eaf1;
+    padding: 0 7px;
+}
+QSplitter {
+    background: transparent;
+}
+QSplitter::handle {
+    background: #0f141a;
+}
+QSplitter::handle:hover {
+    background: #3a4b5a;
+}
+QScrollArea {
+    background: transparent;
+    border: none;
+}
+QStatusBar {
+    min-height: 29px;
+    color: #8999a7;
+    background: #151d26;
+    border-top: 1px solid #2a3541;
+    padding: 0 8px;
+}
+QStatusBar QLabel#statusPrimary {
+    color: #c1d0db;
+}
+QStatusBar QLabel#statusMetrics {
+    color: #82929f;
+    padding: 0 6px;
+}
+QWidget#windowTasksPage,
+QWidget#editorPage,
+QWidget#runHistoryPage,
+QWidget#templateLibraryPage,
+QWidget#collectionPage,
+QWidget#annotationPage,
+QWidget#imageColorPage,
+QWidget#gameEntryPage,
+QWidget#settingsPage {
+    background: #0f141a;
+}
+QWidget#taskSidebar {
+    background: #121a22;
+    border-right: 1px solid #2a3541;
+}
+QWidget#taskDetailPanel,
+QWidget#editorRightPanel,
+QWidget#logDetailPanel,
+QWidget#templateDetailPanel,
+QWidget#collectionSettings,
+QWidget#settingsContent {
+    background: #151e27;
+}
+QWidget#editorRightPanel,
+QWidget#logDetailPanel,
+QWidget#templateDetailPanel,
+QWidget#collectionSettings,
+QWidget#settingsNav {
+    border-left: 1px solid #2a3541;
+}
+QListWidget#taskList,
+QListWidget#runSessionList,
+QListWidget#templateList {
+    background: #111820;
+    border: none;
+    border-radius: 0;
+}
+QListWidget#taskList::item {
+    min-height: 48px;
+    padding: 9px 12px;
+    margin: 1px 0;
+    border-bottom: 1px solid #24303b;
+    border-radius: 0;
+}
+QListWidget#taskList::item:selected {
+    border: none;
+    border-left: 3px solid #5ba8ff;
+    background: #1a3550;
+}
+QGraphicsView#flowCanvas,
+QGraphicsView#imageColorCanvas {
+    background: #0c1218;
+    border: none;
+    border-radius: 0;
+}
+QWidget#settingsNav {
+    background: #121a22;
+    border-right: 1px solid #2a3541;
+    border-left: none;
+}
+QWidget#settingsNav QPushButton {
+    min-height: 38px;
+    color: #aab8c4;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    text-align: left;
+    padding: 0 12px;
+}
+QWidget#settingsNav QPushButton:checked {
+    color: #ffffff;
+    background: #1d4f83;
+    border-color: #347fc5;
+    font-weight: 700;
+}
+QPushButton#taskRunButton,
+QPushButton#taskRunAllButton,
+QPushButton#templateRefreshButton {
+    color: #07131b;
+    background: #5ba8ff;
+    border-color: #83bdff;
+    font-weight: 700;
+}
+QPushButton#taskRunButton:hover,
+QPushButton#taskRunAllButton:hover,
+QPushButton#templateRefreshButton:hover {
+    background: #78b8ff;
+}
+QLabel#dependencyReady {
+    color: #9ce2bf;
+}
+QLabel#dependencyMissing {
+    color: #ffadb7;
+}
+QWidget#appShell[density="compact"] QListWidget#taskList::item {
+    min-height: 40px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
 """
 STEP_TYPES = [
     ("click", "单击坐标"),
@@ -1210,17 +1670,22 @@ STEP_TYPES = [
     ("click_image", "查找图片并点击"),
     ("window_wait_image", "窗口内等待图片"),
     ("window_click_image", "窗口内识别并点击"),
+    ("window_wait_color", "窗口内多点找色"),
+    ("window_click_color", "窗口内找色并点击"),
     ("window_detect_yolo", "窗口内YOLO检测"),
     ("window_click_yolo", "窗口内YOLO检测并点击"),
     ("ocr", "OCR文字识别"),
     ("window_ocr", "窗口内OCR文字识别"),
     ("find_window", "查找窗口"),
     ("screenshot", "截取屏幕"),
+    ("onmyoji_task", "阴阳师任务"),
 ]
 TYPE_LABELS = dict(STEP_TYPES)
 
 
 def default_step(step_type: str = "wait") -> dict[str, Any]:
+    if step_type == "onmyoji_task":
+        return task_node()
     step: dict[str, Any] = {"type": step_type, "enabled": True, "label": ""}
     if step_type in {"click", "double_click", "move"}:
         step.update({"x": 0, "y": 0})
@@ -1237,7 +1702,14 @@ def default_step(step_type: str = "wait") -> dict[str, Any]:
     elif step_type in {"wait_image", "click_image", "window_wait_image", "window_click_image"}:
         step.update({
             "image": "", "confidence": 0.85, "pixel_similarity": 0.0,
-            "timeout": 10.0, "offset_x": 0, "offset_y": 0,
+            "timeout": 10.0, "offset_x": 0, "offset_y": 0, "search_region": [],
+            "reference_size": [], "scale_mode": "none",
+        })
+    elif step_type in {"window_wait_color", "window_click_color"}:
+        step.update({
+            "color_points": [], "color_tolerance": 10, "require_unique": True,
+            "search_region": [], "timeout": 10.0, "offset_x": 0, "offset_y": 0,
+            "reference_size": [], "scale_mode": "none",
         })
     elif step_type in {"window_detect_yolo", "window_click_yolo"}:
         step.update({
@@ -1492,6 +1964,13 @@ def validate_flow(flow: dict[str, Any]) -> list[str]:
         if node_type not in {"start", "end", "action", "condition"}:
             errors.append(f"节点“{node_id}”类型不受支持")
             continue
+        if node_type == "action":
+            step = node.get("step", {})
+            if isinstance(step, dict) and step.get("type") == "onmyoji_task" and step.get("enabled", True):
+                try:
+                    normalize_task_node(step)
+                except ValueError as exc:
+                    errors.append(f"阴阳师节点“{node_id}”：{exc}")
         if node_type == "condition":
             operator = str(node.get("operator", "and")).lower()
             if operator not in {"and", "or", "not"}:
@@ -1609,6 +2088,8 @@ class FlowNodeItem(QGraphicsObject):
         custom_label = str(step.get("label", "")).strip()
         if custom_label:
             return custom_label
+        if step.get("type") == "onmyoji_task":
+            return node_title(step)
         return TYPE_LABELS.get(str(step.get("type", "action")), "操作")
 
     def _subtitle(self) -> str:
@@ -1621,6 +2102,8 @@ class FlowNodeItem(QGraphicsObject):
             return f"{len(conditions)} 个图片条件"
         step = self.node.get("step", {})
         step_type = step.get("type")
+        if step_type == "onmyoji_task":
+            return node_summary(step)
         if step_type in {"click", "double_click", "move"}:
             return f"({step.get('x', 0)}, {step.get('y', 0)})"
         if step_type == "type":
@@ -1655,9 +2138,11 @@ class FlowNodeItem(QGraphicsObject):
             painter.setPen(QPen(QColor("#4c9dff") if selected else QColor(outline), 2 if selected else 1))
             painter.drawRoundedRect(self.body_rect(), 6, 6)
             painter.setPen(QColor("#edf1f6"))
-            painter.drawText(QRectF(12, 9, self.width - 24, 23), Qt.AlignLeft | Qt.AlignVCenter, self._title())
+            title = painter.fontMetrics().elidedText(self._title(), Qt.ElideRight, int(self.width - 24))
+            painter.drawText(QRectF(12, 9, self.width - 24, 23), Qt.AlignLeft | Qt.AlignVCenter, title)
             painter.setPen(QColor("#8799a3"))
-            painter.drawText(QRectF(12, 35, self.width - 24, 19), Qt.AlignLeft | Qt.AlignVCenter, self._subtitle())
+            subtitle = painter.fontMetrics().elidedText(self._subtitle(), Qt.ElideRight, int(self.width - 24))
+            painter.drawText(QRectF(12, 35, self.width - 24, 19), Qt.AlignLeft | Qt.AlignVCenter, subtitle)
         if kind not in {"start"}:
             self._draw_port(painter, QPointF(0, self.height / 2), "in")
         if kind not in {"end", "condition"}:
@@ -2089,6 +2574,14 @@ class FlowCanvas(QGraphicsView):
             menu.addSeparator()
         add_action = menu.addAction("添加操作节点")
         add_condition = menu.addAction("添加判断节点")
+        onmyoji_menu = menu.addMenu("添加阴阳师任务")
+        categories = {}
+        task_actions = {}
+        for key, task in ONMYOJI_TASKS.items():
+            category = ONMYOJI_CATEGORIES.get(task["category"], "其他")
+            if category not in categories:
+                categories[category] = onmyoji_menu.addMenu(category)
+            task_actions[categories[category].addAction(task["name"])] = key
         delete_action = None
         if edge_item is not None:
             menu.addSeparator()
@@ -2111,6 +2604,8 @@ class FlowCanvas(QGraphicsView):
             self.add_action_node(default_step("wait"), scene_pos - QPointF(74, 32), connect_before_end=False)
         elif chosen is add_condition:
             self.add_condition_node(scene_pos - QPointF(74, 32), connect_before_end=False)
+        elif chosen in task_actions:
+            self.add_action_node(task_node(task_actions[chosen]), scene_pos - QPointF(74, 32))
         elif chosen is delete_action and (node_item is not None or edge_item is not None):
             self.scene.clearSelection()
             target = node_item if node_item is not None else edge_item
@@ -2474,6 +2969,8 @@ class ScriptWorker(QObject):
     step_started = Signal(int)
     log = Signal(str)
     completed = Signal(bool, str)
+    _target_lock = threading.Lock()
+    _target_owners: dict[tuple[str, Any], tuple[ScriptWorker, str]] = {}
 
     def __init__(
         self,
@@ -2485,6 +2982,7 @@ class ScriptWorker(QObject):
         run_mode: str = "once",
         repeat: int = 1,
         interval: float = 0.5,
+        task_name: str = "",
     ):
         super().__init__()
         self.steps = steps
@@ -2504,6 +3002,8 @@ class ScriptWorker(QObject):
         self.run_mode = run_mode if run_mode in {"once", "repeat", "loop"} else "once"
         self.repeat = max(1, int(repeat))
         self.interval = max(0.0, float(interval))
+        self.task_name = task_name
+        self._claim_targets = False
         self.stop_event = threading.Event()
         self.last_window: dict[str, Any] | None = None
         # Window actions are always dispatched through the background input
@@ -2548,6 +3048,8 @@ class ScriptWorker(QObject):
             return f"{label} [{criteria}]"
         if step_type == "macro":
             return f"{label} [{step.get('name', '未命名动作')}]"
+        if step_type == "onmyoji_task":
+            return f"{label} [{node_title(step)} · {node_summary(step)}]"
         return label
 
     def _log_step_failure(self, context: str, step: dict[str, Any] | None, error: Exception) -> None:
@@ -2556,6 +3058,7 @@ class ScriptWorker(QObject):
 
     @Slot()
     def run(self) -> None:
+        self._claim_targets = True
         try:
             if self.initial_step is not None:
                 self._check_stopped()
@@ -2594,10 +3097,45 @@ class ScriptWorker(QObject):
                 message = f"任务重复执行完成，共 {current_round} 轮"
             else:
                 message = "流程执行完成" if self.flow is not None else "脚本执行完成"
-            self.completed.emit(True, message)
+            success = True
         except Exception as exc:  # noqa: BLE001 - worker must report any runtime failure
             self.log.emit(f"脚本执行失败 | {self.current_context or '未定位步骤'} | {exc}")
-            self.completed.emit(False, str(exc))
+            success, message = False, str(exc)
+        finally:
+            self._release_window_targets()
+        self.completed.emit(success, message)
+
+    def _claim_window_target(self, window: dict[str, Any], backend=None) -> None:
+        if not self._claim_targets:
+            return
+        keys: set[tuple[str, Any]] = {("window", int(window["hwnd"]))}
+        process_hint = " ".join(
+            str(window.get(key, "")) for key in ("process_name", "process_path")
+        ).casefold()
+        process_id = int(window.get("process_id", 0) or 0)
+        # MuMu's main and renderer windows are siblings in the same VM process.
+        if process_id and any(name in process_hint for name in ("mumu", "nemu")):
+            keys.add(("emulator_process", process_id))
+        if backend is not None and backend.get("serial"):
+            keys.add(("adb", str(backend["serial"]).casefold()))
+        label = self.task_name or str(window.get("title", "窗口任务"))
+        with self._target_lock:
+            for key in keys:
+                owner = self._target_owners.get(key)
+                if owner is not None and owner[0] is not self:
+                    raise AutomationError(
+                        f"目标窗口“{window.get('title', '')}”已由任务“{owner[1]}”占用；"
+                        "同一窗口或模拟器实例不能同时运行多个流程，请先停止占用任务"
+                    )
+            for key in keys:
+                self._target_owners[key] = (self, label)
+
+    def _release_window_targets(self) -> None:
+        with self._target_lock:
+            for key, owner in list(self._target_owners.items()):
+                if owner[0] is self:
+                    del self._target_owners[key]
+        self._claim_targets = False
 
     def _run_linear_steps(self) -> None:
         for index, step in enumerate(self.steps):
@@ -2819,22 +3357,26 @@ class ScriptWorker(QObject):
         elif step_type == "wait":
             self._sleep(float(step.get("seconds", 1)))
         elif step_type in {"wait_image", "click_image"}:
+            self._visual_mapping = None
             point = self._wait_for_image(step)
             self._check_stopped()
             if step_type == "click_image":
-                offset = (int(step.get("offset_x", 0)), int(step.get("offset_y", 0)))
+                offset = self._visual_offset(step)
                 click_point = (point[0] + offset[0], point[1] + offset[1])
+                self._validate_visual_click(click_point)
                 self.log.emit(
                     f"图片点击坐标 | 识别坐标 ({point[0]}, {point[1]}) | "
                     f"偏移 ({offset[0]}, {offset[1]}) | 最终坐标 ({click_point[0]}, {click_point[1]})"
                 )
                 self._mouse_action("click", click_point[0], click_point[1])
         elif step_type in {"window_wait_image", "window_click_image"}:
+            self._visual_mapping = None
             point = self._wait_for_window_image(step)
             self._check_stopped()
             if step_type == "window_click_image":
-                offset = (int(step.get("offset_x", 0)), int(step.get("offset_y", 0)))
+                offset = self._visual_offset(step)
                 click_point = (point[0] + offset[0], point[1] + offset[1])
+                self._validate_visual_click(click_point)
                 self.log.emit(
                     f"窗口图片点击坐标 | 识别坐标 ({point[0]}, {point[1]}) | "
                     f"偏移 ({offset[0]}, {offset[1]}) | 最终坐标 ({click_point[0]}, {click_point[1]})"
@@ -2850,6 +3392,16 @@ class ScriptWorker(QObject):
                 )
                 self.log.emit(f"YOLO点击坐标 | 识别 {point} | 最终 {click_point}")
                 self._mouse_action("click", *click_point)
+        elif step_type in {"window_wait_color", "window_click_color"}:
+            self._visual_mapping = None
+            point = self._wait_for_window_color(step)
+            self._check_stopped()
+            if step_type == "window_click_color":
+                offset = self._visual_offset(step)
+                click_point = (point[0] + offset[0], point[1] + offset[1])
+                self._validate_visual_click(click_point)
+                self.log.emit(f"找色点击坐标 | 识别 {point} | 最终 {click_point}")
+                self._mouse_action("click", *click_point)
         elif step_type == "ocr":
             self._wait_for_ocr(step, window=False)
         elif step_type == "window_ocr":
@@ -2858,6 +3410,11 @@ class ScriptWorker(QObject):
             self._find_window(step)
         elif step_type == "screenshot":
             self._take_screenshot(str(step.get("path", "screenshot.png")))
+        elif step_type == "onmyoji_task":
+            try:
+                run_task_node(self, step)
+            except RuntimeError as exc:
+                raise AutomationError(str(exc)) from exc
         else:
             raise AutomationError(f"不支持的步骤类型: {step_type}")
 
@@ -4404,20 +4961,20 @@ class ScriptWorker(QObject):
 
         process_query_limited_information = 0x1000
 
-        def process_info(hwnd: Any) -> tuple[str, str]:
+        def process_info(hwnd: Any) -> tuple[str, str, int]:
             pid = wintypes.DWORD()
             user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
             handle = kernel32.OpenProcess(process_query_limited_information, False, pid.value)
             if not handle:
-                return "", ""
+                return "", "", int(pid.value)
             try:
                 buffer = ctypes.create_unicode_buffer(260)
                 size = wintypes.DWORD(len(buffer))
                 if kernel32.QueryFullProcessImageNameW(handle, 0, buffer, ctypes.byref(size)):
-                    return Path(buffer.value).name, buffer.value
+                    return Path(buffer.value).name, buffer.value, int(pid.value)
             finally:
                 kernel32.CloseHandle(handle)
-            return "", ""
+            return "", "", int(pid.value)
 
         windows: list[dict[str, Any]] = []
 
@@ -4458,12 +5015,13 @@ class ScriptWorker(QObject):
             if user32.GetWindowPlacement(hwnd, ctypes.byref(placement)):
                 is_minimized = int(placement.showCmd) == 2
                 normal = placement.rcNormalPosition
-            executable_name, executable_path = process_info(hwnd)
+            executable_name, executable_path, process_id = process_info(hwnd)
             windows.append({
                 "hwnd": int(hwnd),
                 "title": title,
                 "process_name": executable_name,
                 "process_path": executable_path,
+                "process_id": process_id,
                 "x": int(outer.left),
                 "y": int(outer.top),
                 "width": width,
@@ -4497,9 +5055,34 @@ class ScriptWorker(QObject):
             return False
         return bool(title_query or process_query)
 
+    @classmethod
+    def _matching_windows(
+        cls, windows: list[dict[str, Any]], title_contains: str, process_name: str
+    ) -> list[dict[str, Any]]:
+        matches = [
+            window for window in windows
+            if cls._window_matches(window, title_contains, process_name)
+        ]
+        title = title_contains.strip().casefold()
+        exact = [
+            window for window in matches
+            if title and str(window.get("title", "")).strip().casefold() == title
+        ]
+        return exact or matches
+
+    @staticmethod
+    def _same_window(window: dict[str, Any], selected: dict[str, Any]) -> bool:
+        if not selected.get("hwnd") or window.get("hwnd") != selected["hwnd"]:
+            return False
+        for key in ("title", "process_name", "process_path", "process_id"):
+            if selected.get(key) and window.get(key) != selected[key]:
+                return False
+        return True
+
     def _find_window(self, step: dict[str, Any]) -> dict[str, Any]:
         title_contains = str(step.get("title_contains", ""))
         process_name = str(step.get("process_name", ""))
+        selected = step.get("selected_window")
         if not title_contains.strip() and not process_name.strip():
             raise AutomationError("查找窗口至少需要填写标题关键词或进程名")
         timeout = max(0.1, float(step.get("window_timeout", 10)))
@@ -4514,8 +5097,18 @@ class ScriptWorker(QObject):
             # marking that HWND iconic. Runtime lookup therefore includes
             # titled hidden windows; UI dropdowns keep the default visible-only list.
             windows = self._enumerate_windows(include_hidden=True)
+            if isinstance(selected, dict):
+                windows = [window for window in windows if self._same_window(window, selected)]
+                if not windows:
+                    raise AutomationError("所选窗口已关闭或已改变，请重新选择目标窗口")
+            else:
+                windows = self._matching_windows(windows, title_contains, process_name)
+            if len(windows) > 1:
+                raise AutomationError("多个窗口符合匹配条件，请在目标窗口列表中选择具体窗口")
             for window in windows:
                 if self._window_matches(window, title_contains, process_name):
+                    window = dict(window)
+                    self._claim_window_target(window)
                     self.last_window = window
                     self._emulator_capture_backend = None
                     self._emulator_capture_checked = False
@@ -4527,6 +5120,7 @@ class ScriptWorker(QObject):
                         # This also maps sibling MuMu windows to the renderer
                         # HWND belonging to the same VM process.
                         self._resolve_emulator_capture_backend()
+                        self._claim_window_target(window, self._emulator_capture_backend)
                         input_hwnd = self._background_input_hwnd()
                         input_class = str(window.get("input_class", ""))
                         input_title = str(window.get("input_title", ""))
@@ -4539,7 +5133,11 @@ class ScriptWorker(QObject):
                             self.log.emit("后台输入使用顶层窗口，未发现可用渲染子窗口")
                     if self.background_input:
                         if self._emulator_capture_backend is not None:
-                            self.log.emit("已识别 MuMu ADB 实例；点击、拖拽和基础按键将经 ADB 发送")
+                            serial = self._emulator_capture_backend["serial"]
+                            self.log.emit(
+                                f"已识别 MuMu ADB 实例 | {serial} | "
+                                "点击、拖拽和基础按键将经 ADB 发送"
+                            )
                         else:
                             self.log.emit("已启用后台窗口消息输入；将优先向渲染子窗口发送同步点击消息")
                     if window.get("minimized"):
@@ -4554,6 +5152,7 @@ class ScriptWorker(QObject):
                     self.log.emit(
                         "找到窗口: "
                         f"{window['title']} [{window.get('process_name') or '未知进程'}] "
+                        f"HWND {window['hwnd']} | "
                         f"{geometry} "
                         f"客户区={window['client_width']}x{window['client_height']}"
                     )
@@ -4562,6 +5161,84 @@ class ScriptWorker(QObject):
         criteria = title_contains.strip() or process_name.strip()
         self.log.emit(f"窗口未识别 | 匹配条件: {criteria} | 超时 {timeout:.2f} 秒")
         raise AutomationError(f"查找窗口超时: {criteria}")
+
+    def _find_step_template(self, cv2_module, frame, template, step):
+        return self._test_template_rule(frame, template, step)[0]
+
+    def _visual_offset(self, step):
+        offset = (int(step.get("offset_x", 0)), int(step.get("offset_y", 0)))
+        mapping = getattr(self, "_visual_mapping", None)
+        return mapping.offset(*offset) if mapping is not None else offset
+
+    def _validate_visual_click(self, point):
+        mapping = getattr(self, "_visual_mapping", None)
+        if mapping is None or mapping.mode == "none":
+            return
+        origin = self._visual_origin
+        try:
+            mapping.inverse_point(point[0] - origin[0], point[1] - origin[1])
+        except ValueError as exc:
+            raise AutomationError("映射后的点击坐标超出游戏内容区域，请调整偏移") from exc
+
+    def _test_template_rule(self, frame, template, step):
+        import cv2
+
+        try:
+            mapping = ResolutionMapping.for_frame(frame, step)
+            candidate = mapping.template(cv2, template)
+            match = match_in_region(
+                cv2, frame, candidate, find_template_match, mapping.region(step.get("search_region"))
+            )
+            pixel = template_pixel_similarity(cv2, frame, candidate, match)
+        except ValueError as exc:
+            raise AutomationError(str(exc)) from exc
+        self._visual_mapping = mapping
+        return match, pixel
+
+    def _test_color_rule(self, frame, step):
+        try:
+            mapping = ResolutionMapping.for_frame(frame, step)
+            points = mapping.color_points(step.get("color_points", []))
+            region = mapping.region(step.get("search_region"))
+            match = find_color_pattern(
+                frame, points, step.get("color_tolerance", 10), region, self._check_stopped
+            )
+        except ValueError as exc:
+            raise AutomationError(str(exc)) from exc
+        self._visual_mapping = mapping
+        return match, points, mapping
+
+    def _wait_for_window_color(self, step):
+        try:
+            points = validate_color_points(step.get("color_points", []))
+            region = validate_region(step.get("search_region"))
+            validate_resolution(step.get("reference_size"), step.get("scale_mode", "none"))
+        except ValueError as exc:
+            raise AutomationError(str(exc)) from exc
+        tolerance = _safe_int(step.get("color_tolerance", 10), 10, 0, 255)
+        timeout = _safe_float(step.get("timeout", 10), 10, 0.1)
+        unique = bool(step.get("require_unique", True))
+        started = time.monotonic()
+        last_count = 0
+        self.log.emit(f"开始多点找色 | {len(points)} 个点 | 容差 {tolerance} | 超时 {timeout:.2f} 秒")
+        while time.monotonic() - started < timeout:
+            self._check_stopped()
+            _cv2, frame, origin = self._capture_window()
+            match, _points, mapping = self._test_color_rule(
+                frame, {**step, "color_points": points, "color_tolerance": tolerance, "search_region": region}
+            )
+            self._check_stopped()
+            last_count = match.count
+            if match.location is not None and (not unique or match.count == 1):
+                point = (origin[0] + match.location[0], origin[1] + match.location[1])
+                self._visual_origin = origin
+                self.log.emit(
+                    f"找色成功 | 匹配 {match.score:.3f} | 候选 {match.count} 个 | 坐标 {point} | "
+                    f"{mapping.summary().replace(chr(10), ' | ')}"
+                )
+                return point
+            self._sleep(0.1)
+        raise AutomationError(f"多点找色超时 | 最后候选 {last_count} 个 | 唯一命中 {unique}")
 
     def _wait_for_image(self, step: dict[str, Any]) -> tuple[int, int]:
         image_path = self._resolve_input_path(str(step.get("image", "")))
@@ -4586,12 +5263,6 @@ class ScriptWorker(QObject):
             self._check_stopped()
             try:
                 cv2_module, screen, screen_offset = self._capture()
-                last_frame = screen
-                current = find_template_match(cv2_module, screen, template)
-                current_pixel_similarity = (
-                    template_pixel_similarity(cv2_module, screen, template, current)
-                    if pixel_threshold else 0.0
-                )
             except AutomationError as exc:
                 capture_failures += 1
                 last_capture_error = str(exc)
@@ -4602,6 +5273,9 @@ class ScriptWorker(QObject):
                     last_report = time.monotonic()
                 self._sleep(0.25)
                 continue
+            self._check_stopped()
+            last_frame = screen
+            current, current_pixel_similarity = self._test_template_rule(screen, template, step)
             if current.score > best_match.score:
                 best_match = current
                 best_frame = screen.copy()
@@ -4621,10 +5295,12 @@ class ScriptWorker(QObject):
                     screen_offset[0] + current.location[0] + width // 2,
                     screen_offset[1] + current.location[1] + height // 2,
                 )
+                self._visual_origin = screen_offset
                 self.log.emit(
                     f"找到图片 | {image_path.name} | 匹配度 {current.score:.3f} | "
                     f"{pixel_report}"
-                    f"缩放 {current.scale * 100:.1f}% | 识别坐标 {point}"
+                    f"缩放 {current.scale * 100:.1f}% | 识别坐标 {point} | "
+                    f"{self._visual_mapping.summary().replace(chr(10), ' | ')}"
                 )
                 return point
             self._sleep(0.25)
@@ -4667,12 +5343,6 @@ class ScriptWorker(QObject):
             self._check_stopped()
             try:
                 cv2_module, frame, origin = self._capture_window()
-                last_frame = frame
-                current = find_template_match(cv2_module, frame, template)
-                current_pixel_similarity = (
-                    template_pixel_similarity(cv2_module, frame, template, current)
-                    if pixel_threshold else 0.0
-                )
             except AutomationError as exc:
                 if self._permanent_capture_error(exc):
                     raise
@@ -4685,6 +5355,9 @@ class ScriptWorker(QObject):
                     last_report = time.monotonic()
                 self._sleep(0.25)
                 continue
+            self._check_stopped()
+            last_frame = frame
+            current, current_pixel_similarity = self._test_template_rule(frame, template, step)
             if current.score > best_match.score:
                 best_match = current
                 best_frame = frame.copy()
@@ -4704,10 +5377,12 @@ class ScriptWorker(QObject):
                     origin[0] + current.location[0] + width // 2,
                     origin[1] + current.location[1] + height // 2,
                 )
+                self._visual_origin = origin
                 self.log.emit(
                     f"找到窗口内图片 | {image_path.name} | 匹配度 {current.score:.3f} | "
                     f"{pixel_report}"
-                    f"缩放 {current.scale * 100:.1f}% | 识别坐标 {point}"
+                    f"缩放 {current.scale * 100:.1f}% | 识别坐标 {point} | "
+                    f"{self._visual_mapping.summary().replace(chr(10), ' | ')}"
                 )
                 return point
             self._sleep(0.25)
@@ -5028,6 +5703,8 @@ class MainWindow(QMainWindow):
         self.active_task_index = -1
         self.window_task_runs: dict[int, dict[str, Any]] = {}
         self.window_task_status: dict[int, str] = {}
+        # HWND bindings belong to this session, not portable task JSON.
+        self._window_task_targets: dict[int, dict[str, Any]] = {}
         self._window_worker_meta: dict[int, tuple[int, str]] = {}
         self._updating_task_form = False
         self.worker: ScriptWorker | None = None
@@ -5063,7 +5740,7 @@ class MainWindow(QMainWindow):
         toolbar.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
         toolbar.setIconSize(QPixmap(16, 16).size())
         self.addToolBar(toolbar)
-        self.app_brand_label = QLabel("自动化流程")
+        self.app_brand_label = QLabel("VisionFlow")
         self.app_brand_label.setObjectName("appBrand")
         self.workspace_context_label = QLabel("任务库 · 本地草稿自动保存")
         self.workspace_context_label.setObjectName("workspaceContext")
@@ -5203,6 +5880,8 @@ class MainWindow(QMainWindow):
         self.form.addRow("步骤名称", self.node_name_edit)
         self.form.addRow(self.enabled_box)
         self.form.addRow("步骤类型", self.type_box)
+        self.onmyoji_node_editor = OnmyojiNodeEditor()
+        self.form.addRow(self.onmyoji_node_editor)
 
         self.coordinate_widget = QWidget()
         coordinate_layout = QGridLayout(self.coordinate_widget)
@@ -5462,6 +6141,37 @@ class MainWindow(QMainWindow):
         self.pixel_similarity_spin.setToolTip("校验模板命中区域的颜色；0 为关闭，遮挡或蒙层造成的颜色变化会被拒绝")
         self.pixel_similarity_row = self._make_field_row(self.pixel_similarity_spin)
         self.form.addRow("颜色相似度", self.pixel_similarity_row)
+        self.color_rule_widget = QWidget()
+        color_rule_layout = QVBoxLayout(self.color_rule_widget)
+        color_rule_layout.setContentsMargins(0, 0, 0, 0)
+        self.color_point_editor = ColorPointEditor()
+        color_rule_layout.addWidget(self.color_point_editor)
+        color_options = QHBoxLayout()
+        color_options.addWidget(QLabel("容差"))
+        self.color_tolerance_spin = QSpinBox()
+        self.color_tolerance_spin.setRange(0, 255)
+        color_options.addWidget(self.color_tolerance_spin)
+        self.color_unique_check = QCheckBox("唯一命中")
+        color_options.addWidget(self.color_unique_check)
+        color_rule_layout.addLayout(color_options)
+        self.form.addRow("颜色规则", self.color_rule_widget)
+        self.search_region_widget = QWidget()
+        region_layout = QVBoxLayout(self.search_region_widget)
+        region_layout.setContentsMargins(0, 0, 0, 0)
+        self.search_region_check = QCheckBox("限制搜索范围")
+        region_layout.addWidget(self.search_region_check)
+        region_grid = QGridLayout()
+        self.search_region_spins = []
+        for index, name in enumerate(("X", "Y", "宽", "高")):
+            spin = QSpinBox()
+            spin.setRange(0 if index < 2 else 1, 100000)
+            region_grid.addWidget(QLabel(name), index // 2, (index % 2) * 2)
+            region_grid.addWidget(spin, index // 2, (index % 2) * 2 + 1)
+            self.search_region_spins.append(spin)
+        region_layout.addLayout(region_grid)
+        self.form.addRow("搜索范围", self.search_region_widget)
+        self.resolution_editor = ResolutionEditor()
+        self.form.addRow("分辨率适配", self.resolution_editor)
         self.timeout_spin = QDoubleSpinBox()
         self.timeout_spin.setRange(0.1, 86400)
         self.timeout_spin.setDecimals(1)
@@ -5473,10 +6183,10 @@ class MainWindow(QMainWindow):
         image_offset_layout.setContentsMargins(0, 0, 0, 0)
         image_offset_layout.setHorizontalSpacing(8)
         self.image_offset_x_spin = QSpinBox()
-        self.image_offset_x_spin.setRange(-10000, 10000)
+        self.image_offset_x_spin.setRange(-100000, 100000)
         self.image_offset_x_spin.setSuffix(" px")
         self.image_offset_y_spin = QSpinBox()
-        self.image_offset_y_spin.setRange(-10000, 10000)
+        self.image_offset_y_spin.setRange(-100000, 100000)
         self.image_offset_y_spin.setSuffix(" px")
         image_offset_layout.addWidget(QLabel("X"), 0, 0)
         image_offset_layout.addWidget(self.image_offset_x_spin, 0, 1)
@@ -5562,6 +6272,9 @@ class MainWindow(QMainWindow):
             self.image_offset_widget,
             self.yolo_model_row,
             self.yolo_class_row,
+            self.color_rule_widget,
+            self.search_region_widget,
+            self.resolution_editor,
             self.path_row,
         ):
             row_widget.setMinimumWidth(0)
@@ -5621,6 +6334,16 @@ class MainWindow(QMainWindow):
         self.template_library_page = self._build_template_library_page()
         self.collection_page = CollectionPage(ScriptWorker, self._draft_settings, self)
         self.annotation_page = AnnotationPage(self._draft_settings, self)
+        self.image_color_page = ImageColorPage(
+            ScriptWorker, self._draft_settings, self._task_asset_dir, self._base_dir, self
+        )
+        self.game_entry_page = GameEntryPage(
+            ScriptWorker, self._draft_settings, self._can_start_game_entry, self
+        )
+        self.onmyoji_page = OnmyojiPage(
+            ScriptWorker, self._draft_settings, self._can_start_onmyoji, self
+        )
+        self.onmyoji_page.step_requested.connect(self._insert_onmyoji_step)
         self.settings_page = self._build_settings_page()
 
         self.main_tabs = QStackedWidget()
@@ -5632,6 +6355,9 @@ class MainWindow(QMainWindow):
             self.template_library_page,
             self.collection_page,
             self.annotation_page,
+            self.image_color_page,
+            self.game_entry_page,
+            self.onmyoji_page,
             self.settings_page,
         ):
             self.main_tabs.addWidget(page)
@@ -5647,16 +6373,32 @@ class MainWindow(QMainWindow):
         shell_layout.setContentsMargins(0, 0, 0, 0)
         shell_layout.setSpacing(0)
         navigation = QWidget()
+        self.navigation = navigation
         navigation.setObjectName("navigationRail")
-        navigation.setFixedWidth(58)
+        navigation.setProperty("collapsed", False)
+        navigation.setFixedWidth(206)
         navigation_layout = QVBoxLayout(navigation)
-        navigation_layout.setContentsMargins(10, 10, 10, 10)
-        navigation_layout.setSpacing(6)
-        nav_brand = QLabel("A")
+        navigation_layout.setContentsMargins(12, 12, 12, 12)
+        navigation_layout.setSpacing(3)
+        nav_brand_row = QHBoxLayout()
+        nav_brand_row.setContentsMargins(0, 0, 0, 2)
+        nav_brand_row.setSpacing(9)
+        nav_brand = QLabel("VF")
         nav_brand.setObjectName("navBrandMark")
         nav_brand.setAlignment(Qt.AlignCenter)
-        navigation_layout.addWidget(nav_brand, 0, Qt.AlignHCenter)
-        navigation_layout.addSpacing(6)
+        nav_brand_text = QLabel("识动 VisionFlow")
+        nav_brand_text.setObjectName("navBrandText")
+        self.nav_brand_text = nav_brand_text
+        nav_brand_row.addWidget(nav_brand, 0, Qt.AlignVCenter)
+        nav_brand_row.addWidget(nav_brand_text, 1, Qt.AlignVCenter)
+        self.nav_collapse_button = QPushButton("收起")
+        self.nav_collapse_button.setObjectName("navCollapseButton")
+        self.nav_collapse_button.setToolTip("收起侧栏")
+        self.nav_collapse_button.setAccessibleName("收起或展开侧栏")
+        self._apply_button_icon(self.nav_collapse_button, QStyle.SP_ArrowLeft)
+        self.nav_collapse_button.setIconSize(QSize(14, 14))
+        nav_brand_row.addWidget(self.nav_collapse_button, 0, Qt.AlignVCenter)
+        navigation_layout.addLayout(nav_brand_row)
 
         self.nav_tasks_button = self._create_navigation_button("任务库", QStyle.SP_FileDialogListView)
         self.nav_flow_button = self._create_navigation_button("流程设计", QStyle.SP_FileDialogDetailedView)
@@ -5664,18 +6406,58 @@ class MainWindow(QMainWindow):
         self.nav_templates_button = self._create_navigation_button("模板库", QStyle.SP_FileIcon)
         self.nav_collection_button = self._create_navigation_button("数据采集", QStyle.SP_DesktopIcon)
         self.nav_annotation_button = self._create_navigation_button("数据标注", QStyle.SP_FileDialogContentsView)
+        self.nav_image_color_button = self._create_navigation_button("图色工具", QStyle.SP_FileDialogInfoView)
+        self.nav_game_entry_button = self._create_navigation_button("游戏进入", QStyle.SP_MediaPlay)
+        self.nav_onmyoji_button = self._create_navigation_button("阴阳师", QStyle.SP_DialogApplyButton)
         self.nav_settings_button = self._create_navigation_button("设置", QStyle.SP_ComputerIcon)
-        for button in (
+        self._nav_all_buttons = [
             self.nav_tasks_button,
             self.nav_flow_button,
             self.nav_logs_button,
             self.nav_templates_button,
             self.nav_collection_button,
             self.nav_annotation_button,
-        ):
-            navigation_layout.addWidget(button, 0, Qt.AlignHCenter)
+            self.nav_image_color_button,
+            self.nav_game_entry_button,
+            self.nav_onmyoji_button,
+            self.nav_settings_button,
+        ]
+        self._nav_section_labels: list[QLabel] = []
+
+        def add_nav_section(title: str, buttons: list[QPushButton]) -> None:
+            section_label = QLabel(title)
+            section_label.setObjectName("navSectionLabel")
+            self._nav_section_labels.append(section_label)
+            navigation_layout.addWidget(section_label)
+            for nav_button in buttons:
+                navigation_layout.addWidget(nav_button)
+
+        add_nav_section(
+            "工作区",
+            [
+                self.nav_tasks_button,
+                self.nav_flow_button,
+                self.nav_logs_button,
+                self.nav_templates_button,
+            ],
+        )
+        add_nav_section(
+            "数据工具",
+            [
+                self.nav_collection_button,
+                self.nav_annotation_button,
+                self.nav_image_color_button,
+            ],
+        )
+        add_nav_section(
+            "游戏自动化",
+            [
+                self.nav_game_entry_button,
+                self.nav_onmyoji_button,
+            ],
+        )
         navigation_layout.addStretch(1)
-        navigation_layout.addWidget(self.nav_settings_button, 0, Qt.AlignHCenter)
+        add_nav_section("应用", [self.nav_settings_button])
         shell_layout.addWidget(navigation)
         shell_layout.addWidget(self.main_tabs, 1)
         self.setCentralWidget(shell)
@@ -5695,12 +6477,17 @@ class MainWindow(QMainWindow):
             self.stop_button,
         )
         self.main_tabs.currentChanged.connect(self._on_main_tab_changed)
+        self.nav_collapse_button.clicked.connect(self._toggle_navigation)
         self.nav_tasks_button.clicked.connect(lambda: self._show_workspace_page(self.window_tasks_page))
         self.nav_flow_button.clicked.connect(lambda: self._show_workspace_page(self.editor_page))
         self.nav_logs_button.clicked.connect(lambda: self._show_workspace_page(self.run_history_page))
         self.nav_templates_button.clicked.connect(lambda: self._show_workspace_page(self.template_library_page))
         self.nav_collection_button.clicked.connect(lambda: self._show_workspace_page(self.collection_page))
         self.nav_annotation_button.clicked.connect(lambda: self._show_workspace_page(self.annotation_page))
+        self.nav_image_color_button.clicked.connect(lambda: self._show_workspace_page(self.image_color_page))
+        self.image_color_page.step_requested.connect(self._insert_visual_step)
+        self.nav_game_entry_button.clicked.connect(lambda: self._show_workspace_page(self.game_entry_page))
+        self.nav_onmyoji_button.clicked.connect(lambda: self._show_workspace_page(self.onmyoji_page))
         self.nav_settings_button.clicked.connect(lambda: self._show_workspace_page(self.settings_page))
         self.inspector_close_button.clicked.connect(self._collapse_inspector)
         self.editor_task_box.currentIndexChanged.connect(self._editor_task_changed)
@@ -5719,6 +6506,7 @@ class MainWindow(QMainWindow):
         self.run_button.clicked.connect(self._run_script)
         self.stop_button.clicked.connect(self._stop_script)
         self.type_box.currentIndexChanged.connect(self._form_changed)
+        self.onmyoji_node_editor.changed.connect(self._form_changed)
         self.node_name_edit.textChanged.connect(self._form_changed)
         self.node_name_edit.textChanged.connect(self._condition_form_changed)
         self.enabled_box.stateChanged.connect(self._form_changed)
@@ -5749,6 +6537,13 @@ class MainWindow(QMainWindow):
         self.image_edit.textChanged.connect(self._form_changed)
         self.confidence_spin.valueChanged.connect(self._form_changed)
         self.pixel_similarity_spin.valueChanged.connect(self._form_changed)
+        self.color_point_editor.changed.connect(self._form_changed)
+        self.color_tolerance_spin.valueChanged.connect(self._form_changed)
+        self.color_unique_check.toggled.connect(self._form_changed)
+        self.search_region_check.toggled.connect(self._form_changed)
+        self.resolution_editor.changed.connect(self._form_changed)
+        for spin in self.search_region_spins:
+            spin.valueChanged.connect(self._form_changed)
         self.timeout_spin.valueChanged.connect(self._form_changed)
         self.image_offset_x_spin.valueChanged.connect(self._form_changed)
         self.image_offset_y_spin.valueChanged.connect(self._form_changed)
@@ -5786,14 +6581,66 @@ class MainWindow(QMainWindow):
         label: str,
         standard_pixmap: QStyle.StandardPixmap,
     ) -> QPushButton:
-        button = QPushButton("")
+        button = QPushButton(label)
         button.setAccessibleName(label)
-        button.setToolTip(label)
+        button.setToolTip("")
         button.setCheckable(True)
         button.setAutoExclusive(True)
         button.setCursor(Qt.PointingHandCursor)
         self._apply_button_icon(button, standard_pixmap)
+        button.setIconSize(QSize(16, 16))
+        button.setMinimumWidth(0)
+        button.setMaximumWidth(16777215)
+        button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         return button
+
+    def _toggle_navigation(self) -> None:
+        self._set_navigation_collapsed(
+            not bool(getattr(self, "_navigation_collapsed", False))
+        )
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        # Keep the work area readable on compact laptop windows. The user can
+        # still expand the rail manually when there is enough room.
+        if self.width() < 1040 and not getattr(self, "_navigation_collapsed", False):
+            self._set_navigation_collapsed(True)
+        if hasattr(self, "task_splitter"):
+            compact = self.width() < 1040
+            orientation = Qt.Vertical if compact else Qt.Horizontal
+            if self.task_splitter.orientation() != orientation:
+                self.task_splitter.setOrientation(orientation)
+            if compact:
+                self.task_splitter.setSizes([220, max(260, self.task_splitter.height() - 220)])
+
+    def _set_navigation_collapsed(self, collapsed: bool) -> None:
+        self._navigation_collapsed = bool(collapsed)
+        if not hasattr(self, "navigation"):
+            return
+        self.navigation.setProperty("collapsed", "true" if collapsed else "false")
+        self.navigation.setFixedWidth(64 if collapsed else 206)
+        self.nav_brand_text.setVisible(not collapsed)
+        self.nav_collapse_button.setText("" if collapsed else "收起")
+        self.nav_collapse_button.setToolTip("展开侧栏" if collapsed else "收起侧栏")
+        self._apply_button_icon(
+            self.nav_collapse_button,
+            QStyle.SP_ArrowRight if collapsed else QStyle.SP_ArrowLeft,
+        )
+        for section_label in self._nav_section_labels:
+            section_label.setVisible(not collapsed)
+        for button in self._nav_all_buttons:
+            label = button.accessibleName()
+            button.setText("" if collapsed else label)
+            button.setToolTip(label if collapsed else "")
+            button.setIconSize(QSize(16, 16))
+            if collapsed:
+                button.setFixedWidth(36)
+            else:
+                button.setMinimumWidth(0)
+                button.setMaximumWidth(16777215)
+                button.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.navigation.style().unpolish(self.navigation)
+        self.navigation.style().polish(self.navigation)
 
     def _show_workspace_page(self, page: QWidget) -> None:
         if self.main_tabs.currentWidget() is page:
@@ -5831,6 +6678,12 @@ class MainWindow(QMainWindow):
         elif page is self.annotation_page:
             count = self.annotation_page.image_count_label.text() if hasattr(self.annotation_page, "image_count_label") else "0 张图片"
             context = f"数据标注 · {count}"
+        elif page is self.image_color_page:
+            context = "图色工具"
+        elif page is self.game_entry_page:
+            context = "游戏进入"
+        elif page is self.onmyoji_page:
+            context = "阴阳师 · 任务工作台"
         else:
             context = "本地设置"
         self.workspace_context_label.setText(context)
@@ -5852,6 +6705,9 @@ class MainWindow(QMainWindow):
             self.template_library_page: (self.nav_templates_button, "模板库 · 任务资源"),
             self.collection_page: (self.nav_collection_button, "数据采集"),
             self.annotation_page: (self.nav_annotation_button, "数据标注 · YOLO 矩形框"),
+            self.image_color_page: (self.nav_image_color_button, "图色工具"),
+            self.game_entry_page: (self.nav_game_entry_button, "游戏进入"),
+            self.onmyoji_page: (self.nav_onmyoji_button, "阴阳师 · 任务工作台"),
             self.settings_page: (self.nav_settings_button, "本地设置"),
         }
         button, context = page_state.get(page, (None, APP_NAME))
@@ -5866,6 +6722,10 @@ class MainWindow(QMainWindow):
             self._refresh_template_library()
         elif page is self.collection_page:
             self.collection_page.refresh_windows()
+        elif page is self.image_color_page:
+            self.image_color_page.refresh_windows()
+        elif page is self.onmyoji_page:
+            self.onmyoji_page.refresh_windows()
 
     def _build_window_tasks_page(self) -> QWidget:
         page = QWidget()
@@ -5932,9 +6792,6 @@ class MainWindow(QMainWindow):
             self._apply_button_icon(button, icon)
         self.task_stop_button.setEnabled(False)
         self.task_stop_all_button.setEnabled(False)
-        header_layout.addWidget(self.task_add_button)
-        header_layout.addWidget(self.task_run_all_button)
-        header_layout.addWidget(self.task_stop_all_button)
         task_run_row = QHBoxLayout()
         task_run_row.setContentsMargins(0, 0, 0, 0)
         task_run_row.setSpacing(6)
@@ -5946,6 +6803,13 @@ class MainWindow(QMainWindow):
         task_list_layout = QVBoxLayout(task_list_panel)
         task_list_layout.setContentsMargins(14, 12, 14, 12)
         task_list_layout.setSpacing(8)
+        task_list_actions = QHBoxLayout()
+        task_list_actions.setContentsMargins(0, 0, 0, 2)
+        task_list_actions.setSpacing(6)
+        task_list_actions.addWidget(self.task_add_button, 1)
+        task_list_actions.addWidget(self.task_run_all_button, 1)
+        task_list_actions.addWidget(self.task_stop_all_button)
+        task_list_layout.addLayout(task_list_actions)
         task_list_caption = QLabel("任务列表")
         task_list_caption.setObjectName("taskListCaption")
         task_list_hint = QLabel("双击或点击“编辑流程”进入流程设计")
@@ -6062,6 +6926,7 @@ class MainWindow(QMainWindow):
 
         right_panel = QWidget()
         right_panel.setObjectName("taskDetailPanel")
+        right_panel.setMinimumHeight(520)
         right_layout = QVBoxLayout(right_panel)
         right_layout.setContentsMargins(13, 4, 13, 13)
         right_layout.setSpacing(0)
@@ -6069,8 +6934,17 @@ class MainWindow(QMainWindow):
         right_layout.addWidget(operations_group, 1)
 
         splitter = QSplitter(Qt.Horizontal)
+        self.task_splitter = splitter
         splitter.addWidget(task_list_panel)
-        splitter.addWidget(right_panel)
+        right_scroll = QScrollArea()
+        right_scroll.setObjectName("taskInspectorScroll")
+        right_scroll.setWidgetResizable(True)
+        right_scroll.setFrameShape(QScrollArea.NoFrame)
+        right_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        right_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        right_scroll.viewport().setStyleSheet("background: #151e27;")
+        right_scroll.setWidget(right_panel)
+        splitter.addWidget(right_scroll)
         splitter.setStretchFactor(0, 2)
         splitter.setStretchFactor(1, 1)
         splitter.setHandleWidth(1)
@@ -6965,6 +7839,7 @@ class MainWindow(QMainWindow):
         self.current_file = None
         self.window_tasks = [default_window_task(1)]
         self.window_task_status.clear()
+        self._window_task_targets.clear()
         self._refresh_window_task_list(0)
         self._refresh_template_library_if_ready()
         self._clear_log_preview()
@@ -7037,6 +7912,7 @@ class MainWindow(QMainWindow):
                 for index, item in enumerate(raw_tasks)
             ]
             self.window_tasks = normalized_tasks
+            self._window_task_targets.clear()
             current_file = str(data.get("current_file", "")).strip()
             self.current_file = self._resolve_script_file(current_file) if current_file else None
             self.window_task_status.clear()
@@ -7167,6 +8043,7 @@ class MainWindow(QMainWindow):
             self.image_edit, self.image_button, self.capture_button,
             self.confidence_spin, self.timeout_spin, self.image_offset_widget,
             self.yolo_model_row, self.yolo_class_row, self.path_edit,
+            self.onmyoji_node_editor,
         ):
             widget.setEnabled(False)
         self.node_name_edit.setEnabled(True)
@@ -7214,7 +8091,10 @@ class MainWindow(QMainWindow):
             self.coordinate_widget, self.drag_widget, self.macro_widget, self.key_row,
             self.text_row, self.seconds_row, self.ocr_widget, self.image_row, self.confidence_row,
             self.pixel_similarity_row, self.timeout_row, self.image_offset_widget, self.yolo_model_row,
-            self.yolo_class_row, self.path_row, self.window_widget,
+            self.yolo_class_row, self.color_rule_widget, self.search_region_widget,
+            self.resolution_editor,
+            self.path_row, self.window_widget,
+            self.onmyoji_node_editor,
         ):
             self._set_form_row_visible(field, False)
 
@@ -7317,6 +8197,11 @@ class MainWindow(QMainWindow):
     def _refresh_editor_task_box(self) -> None:
         if not hasattr(self, "editor_task_box"):
             return
+        if hasattr(self, "image_color_page"):
+            task = self._active_task()
+            self.image_color_page.task_label.setText(
+                f"任务：{task['name']}" if task is not None else "未选择任务"
+            )
         self.editor_task_box.blockSignals(True)
         self.editor_task_box.clear()
         for index, task in enumerate(self.window_tasks):
@@ -7379,6 +8264,8 @@ class MainWindow(QMainWindow):
             title = custom_label or TYPE_LABELS.get(step.get("type", ""), step.get("type", "未知"))
             if step.get("type") == "macro" and not custom_label:
                 title = f"{title}: {step.get('name', '未命名动作')}"
+            if step.get("type") == "onmyoji_task" and not custom_label:
+                title = f"阴阳师 · {node_title(step)}"
             item = QListWidgetItem(f"{index + 1:02d}  {enabled}{title}")
             self.step_list.addItem(item)
         self.step_list.blockSignals(False)
@@ -7408,6 +8295,8 @@ class MainWindow(QMainWindow):
         custom_label = str(step.get("label", "")).strip()
         if custom_label:
             return custom_label
+        if step_type == "onmyoji_task":
+            return f"阴阳师 · {node_title(step)} · {node_summary(step)}"
         if step_type in {"click", "double_click", "move"}:
             return f"{label} ({int(step.get('x', 0))}, {int(step.get('y', 0))})"
         if step_type == "drag":
@@ -7578,6 +8467,12 @@ class MainWindow(QMainWindow):
         if row < 0 or row >= len(self.window_tasks):
             return
         task = self.window_tasks[row]
+        selected = self._window_task_targets.get(id(task))
+        if selected is not None and (
+            self.task_title_edit.text() != selected.get("title", "")
+            or self.task_process_edit.text() != selected.get("process_name", "")
+        ):
+            self._window_task_targets.pop(id(task), None)
         task.update({
             "name": self.task_name_edit.text().strip() or f"窗口任务 {row + 1}",
             "title_contains": self.task_title_edit.text(),
@@ -7626,14 +8521,27 @@ class MainWindow(QMainWindow):
         combo.clear()
         combo.addItem("选择当前已打开的窗口…", None)
         matching_index = 0
+        row = self.task_list.currentRow()
+        task = self.window_tasks[row] if 0 <= row < len(self.window_tasks) else None
+        selected = self._window_task_targets.get(id(task)) if task is not None else None
+        matches = ScriptWorker._matching_windows(windows, title_contains, process_name)
         for window in windows:
             process = window.get("process_name") or "未知进程"
             state = "  [已最小化]" if window.get("minimized") else ""
             width = window.get("normal_width") if window.get("minimized") else window.get("width")
             height = window.get("normal_height") if window.get("minimized") else window.get("height")
             combo.addItem(f"{window['title']}  [{process}]  {width}×{height}{state}", window)
-            if matching_index == 0 and ScriptWorker._window_matches(window, title_contains, process_name):
+            if selected is not None:
+                matches_selection = ScriptWorker._same_window(window, selected)
+            else:
+                matches_selection = len(matches) == 1 and window is matches[0]
+            if matches_selection:
                 matching_index = combo.count() - 1
+        if selected is not None and not matching_index:
+            combo.addItem(f"{selected['title']}  [窗口已失效，请重新选择]", selected)
+            matching_index = combo.count() - 1
+        elif selected is None and len(matches) > 1:
+            combo.setItemText(0, "多个窗口匹配，请选择具体窗口…")
         if matching_index:
             combo.setCurrentIndex(matching_index)
         combo.blockSignals(False)
@@ -7644,6 +8552,10 @@ class MainWindow(QMainWindow):
         window = self.task_window_choice_box.itemData(index)
         if not isinstance(window, dict):
             return
+        row = self.task_list.currentRow()
+        if not 0 <= row < len(self.window_tasks):
+            return
+        self._window_task_targets[id(self.window_tasks[row])] = dict(window)
         self._updating_task_form = True
         self.task_title_edit.setText(str(window.get("title", "")))
         self.task_process_edit.setText(str(window.get("process_name", "")))
@@ -7709,6 +8621,7 @@ class MainWindow(QMainWindow):
             return
         del self.window_tasks[row]
         self.window_task_status.pop(task_key, None)
+        self._window_task_targets.pop(task_key, None)
         next_row = min(row, len(self.window_tasks) - 1) if self.window_tasks else -1
         self._refresh_window_task_list(next_row)
         self._set_dirty(True)
@@ -7761,6 +8674,9 @@ class MainWindow(QMainWindow):
             "background_input": True,
             "activate_window": False,
         })
+        selected = self._window_task_targets.get(id(task))
+        if selected is not None:
+            target_step["selected_window"] = dict(selected)
         return [target_step] + [copy.deepcopy(step) for step in task.get("steps", [])]
 
     def _run_selected_window_task(self) -> None:
@@ -7769,7 +8685,7 @@ class MainWindow(QMainWindow):
             self._start_window_task(row)
 
     def _run_all_window_tasks(self) -> None:
-        if self.window_tasks:
+        if self.window_tasks and not self.window_task_runs:
             self._clear_log_preview()
         for row in range(len(self.window_tasks)):
             # The batch run has one shared log preview; individual task starts
@@ -7778,6 +8694,12 @@ class MainWindow(QMainWindow):
 
     def _start_window_task(self, row: int, *, clear_log: bool = True) -> None:
         if self._close_requested:
+            return
+        if self.game_entry_page.is_executing:
+            QMessageBox.information(self, "无法运行", "请先停止游戏进入任务，避免同时发送输入")
+            return
+        if self.onmyoji_page.is_running:
+            QMessageBox.information(self, "无法运行", "请先停止阴阳师任务")
             return
         if row < 0 or row >= len(self.window_tasks):
             return
@@ -7791,7 +8713,7 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage("当前任务已经在运行", 3000)
             self._update_window_task_status_label()
             return
-        if clear_log:
+        if clear_log and not self.window_task_runs:
             self._clear_log_preview()
         self._append_log(f"[{task_name}] 收到运行请求")
         flow = task.get("flow") if isinstance(task.get("flow"), dict) else flow_from_steps(task.get("steps", []))
@@ -7813,14 +8735,7 @@ class MainWindow(QMainWindow):
             return
         self._append_log(f"[{task_name}] 正在启动任务线程")
         thread = QThread(self)
-        target_step = default_step("find_window")
-        target_step.update({
-            "title_contains": task.get("title_contains", ""),
-            "process_name": task.get("process_name", ""),
-            "window_timeout": task.get("window_timeout", 10.0),
-            "background_input": True,
-            "activate_window": False,
-        })
+        target_step = self._task_script_steps(task)[0]
         worker = ScriptWorker(
             [],
             self._base_dir(),
@@ -7830,6 +8745,7 @@ class MainWindow(QMainWindow):
             run_mode=str(task.get("run_mode", "once")),
             repeat=int(task.get("repeat", 2)),
             interval=float(task.get("interval", 0.5)),
+            task_name=task_name,
         )
         worker.moveToThread(thread)
         run_state = {
@@ -7963,6 +8879,10 @@ class MainWindow(QMainWindow):
             self._refresh_window_task_list(row)
 
     def _stop_all_window_tasks(self) -> None:
+        if hasattr(self, "onmyoji_page"):
+            self.onmyoji_page.stop()
+        if hasattr(self, "game_entry_page") and self.game_entry_page.is_executing:
+            self.game_entry_page.stop()
         if not hasattr(self, "window_task_runs"):
             return
         for task_key, run in list(self.window_task_runs.items()):
@@ -8011,10 +8931,12 @@ class MainWindow(QMainWindow):
             self.macro_name_edit, self.macro_event_table, self.macro_mode_box,
                        self.macro_repeat_spin, self.macro_interval_spin,
                        self.window_widget,
+                       self.onmyoji_node_editor,
                        self.seconds_spin, self.ocr_target_edit, self.ocr_widget,
                        self.image_edit, self.image_button, self.capture_button,
                        self.confidence_spin, self.pixel_similarity_spin, self.timeout_spin, self.image_offset_widget,
-                       self.yolo_model_row, self.yolo_class_row, self.path_edit, self.condition_widget):
+                       self.yolo_model_row, self.yolo_class_row, self.color_rule_widget,
+                       self.search_region_widget, self.resolution_editor, self.path_edit, self.condition_widget):
             widget.setEnabled(False)
         self.macro_event_table.clearContents()
         self.macro_event_table.setRowCount(0)
@@ -8038,12 +8960,16 @@ class MainWindow(QMainWindow):
                        self.macro_name_edit, self.macro_event_table, self.macro_mode_box,
                        self.macro_repeat_spin, self.macro_interval_spin,
                        self.window_widget,
+                       self.onmyoji_node_editor,
                        self.seconds_spin, self.ocr_target_edit, self.ocr_widget,
                        self.image_edit, self.image_button, self.capture_button,
                        self.confidence_spin, self.pixel_similarity_spin, self.timeout_spin, self.image_offset_widget,
-                       self.yolo_model_row, self.yolo_class_row, self.path_edit, self.condition_widget):
+                       self.yolo_model_row, self.yolo_class_row, self.color_rule_widget,
+                       self.search_region_widget, self.resolution_editor, self.path_edit, self.condition_widget):
             widget.setEnabled(True)
         step = self.steps[row]
+        if step.get("type") == "onmyoji_task":
+            self.onmyoji_node_editor.set_value(step)
         self.node_name_edit.setText(str(step.get("label", "")))
         type_index = max(0, self.type_box.findData(step.get("type", "wait")))
         self.type_box.setCurrentIndex(type_index)
@@ -8079,6 +9005,14 @@ class MainWindow(QMainWindow):
         self.yolo_class_edit.setText(str(step.get("target_class", "")))
         self.confidence_spin.setValue(float(step.get("confidence", 0.85)))
         self.pixel_similarity_spin.setValue(float(step.get("pixel_similarity", 0.0)))
+        self.color_point_editor.set_points(step.get("color_points", []))
+        self.color_tolerance_spin.setValue(int(step.get("color_tolerance", 10)))
+        self.color_unique_check.setChecked(bool(step.get("require_unique", True)))
+        region = step.get("search_region", [])
+        self.search_region_check.setChecked(bool(region))
+        for spin, value in zip(self.search_region_spins, region or [0, 0, 1, 1]):
+            spin.setValue(value)
+        self.resolution_editor.set_config(step.get("reference_size"), step.get("scale_mode", "none"))
         self.timeout_spin.setValue(float(step.get("timeout", 10)))
         self.image_offset_x_spin.setValue(int(step.get("offset_x", 0)))
         self.image_offset_y_spin.setValue(int(step.get("offset_y", 0)))
@@ -8173,6 +9107,7 @@ class MainWindow(QMainWindow):
         self._set_form_row_visible(self.coordinate_widget, step_type in {"click", "double_click", "move"})
         self._set_form_row_visible(self.drag_widget, step_type == "drag")
         self._set_form_row_visible(self.macro_widget, step_type == "macro")
+        self._set_form_row_visible(self.onmyoji_node_editor, step_type == "onmyoji_task")
         macro_repeat_visible = step_type == "macro" and self.macro_mode_box.currentData() == "repeat"
         self.macro_repeat_label.setVisible(macro_repeat_visible)
         self.macro_repeat_spin.setVisible(macro_repeat_visible)
@@ -8196,10 +9131,16 @@ class MainWindow(QMainWindow):
         recognition_visible = image_visible or ocr_visible or yolo_visible
         self._set_form_row_visible(self.confidence_row, recognition_visible)
         self._set_form_row_visible(self.pixel_similarity_row, image_visible)
-        self._set_form_row_visible(self.timeout_row, recognition_visible)
+        color_visible = step_type in {"window_wait_color", "window_click_color"}
+        self._set_form_row_visible(self.color_rule_widget, color_visible)
+        self._set_form_row_visible(self.search_region_widget, image_visible or color_visible)
+        self._set_form_row_visible(self.resolution_editor, image_visible or color_visible)
+        for spin in self.search_region_spins:
+            spin.setEnabled(self.search_region_check.isChecked())
+        self._set_form_row_visible(self.timeout_row, recognition_visible or color_visible)
         self._set_form_row_visible(
             self.image_offset_widget,
-            step_type in {"click_image", "window_click_image", "window_click_yolo"},
+            step_type in {"click_image", "window_click_image", "window_click_yolo", "window_click_color"},
         )
         self._set_form_row_visible(self.path_row, step_type == "screenshot")
         self._set_form_row_visible(self.window_widget, step_type == "find_window")
@@ -8311,13 +9252,35 @@ class MainWindow(QMainWindow):
                 "offset_x": self.image_offset_x_spin.value(),
                 "offset_y": self.image_offset_y_spin.value(),
             })
+        elif new_type in {"window_wait_color", "window_click_color"}:
+            step.update({
+                "color_points": copy.deepcopy(self.color_point_editor.points),
+                "color_tolerance": self.color_tolerance_spin.value(),
+                "require_unique": self.color_unique_check.isChecked(),
+                "timeout": self.timeout_spin.value(),
+                "offset_x": self.image_offset_x_spin.value(),
+                "offset_y": self.image_offset_y_spin.value(),
+            })
         elif new_type == "screenshot":
             step["path"] = self.path_edit.text()
+        elif new_type == "onmyoji_task":
+            step.update(self.onmyoji_node_editor.value())
+        if new_type in {
+            "wait_image", "click_image", "window_wait_image", "window_click_image",
+            "window_wait_color", "window_click_color",
+        }:
+            step["search_region"] = (
+                [spin.value() for spin in self.search_region_spins]
+                if self.search_region_check.isChecked() else []
+            )
+            step.update(self.resolution_editor.value())
         current_item = self.step_list.currentItem()
         if current_item is not None:
             title = str(step.get("label", "")).strip() or TYPE_LABELS.get(step["type"], step["type"])
             if step["type"] == "macro" and not str(step.get("label", "")).strip():
                 title = f"{title}: {step.get('name', '未命名动作')}"
+            if step["type"] == "onmyoji_task" and not str(step.get("label", "")).strip():
+                title = f"阴阳师 · {node_title(step)}"
             current_item.setText(f"{row + 1:02d}  {' ' if step['enabled'] else '[停用] '}{title}")
         self._update_form_visibility()
         self._refresh_bound_task_preview()
@@ -8331,6 +9294,41 @@ class MainWindow(QMainWindow):
             return
         self.flow_canvas.add_action_node(default_step("wait"))
         self._flow_changed()
+
+    def _insert_visual_step(self, value: dict) -> None:
+        if self._close_requested or not self._ensure_editor_task_binding():
+            QMessageBox.information(self, "无法添加", "请先选择一个窗口任务。")
+            return
+        try:
+            step = self._normalize_step(value)
+            if step.get("image"):
+                path = Path(step["image"]).expanduser().resolve()
+                # Store a portable relative path whenever the template is in the script folder.
+                try:
+                    step["image"] = str(path.relative_to(self._base_dir().resolve()))
+                except ValueError:
+                    step["image"] = str(path)
+        except (ValueError, OSError) as exc:
+            QMessageBox.critical(self, "图色规则无效", str(exc))
+            return
+        self.flow_canvas.add_action_node(step)
+        self._flow_changed()
+        self.main_tabs.setCurrentWidget(self.editor_page)
+        self._append_log(f"已从图色工具加入节点 | {TYPE_LABELS[step['type']]}")
+
+    def _insert_onmyoji_step(self, value: dict) -> None:
+        if self._close_requested or not self._ensure_editor_task_binding():
+            QMessageBox.information(self, "无法添加", "请先在窗口任务中选择或新建一个任务。")
+            return
+        try:
+            step = normalize_task_node(value)
+        except ValueError as exc:
+            QMessageBox.critical(self, "阴阳师节点无效", str(exc))
+            return
+        self.flow_canvas.add_action_node(step)
+        self._flow_changed()
+        self._show_workspace_page(self.editor_page)
+        self._append_log(f"已加入阴阳师节点 | {node_title(step)}")
 
     def _delete_step(self) -> None:
         self.flow_canvas.delete_selected()
@@ -8380,6 +9378,7 @@ class MainWindow(QMainWindow):
         combo.clear()
         combo.addItem("选择当前已打开的窗口…", None)
         matching_index = 0
+        matches = ScriptWorker._matching_windows(windows, title_contains, process_name)
         for window in windows:
             process = window.get("process_name") or "未知进程"
             state = "  [已最小化]" if window.get("minimized") else ""
@@ -8387,7 +9386,7 @@ class MainWindow(QMainWindow):
             height = window.get("normal_height") if window.get("minimized") else window.get("height")
             display = f"{window['title']}  [{process}]  {width}×{height}{state}"
             combo.addItem(display, window)
-            if matching_index == 0 and ScriptWorker._window_matches(window, title_contains, process_name):
+            if len(matches) == 1 and window is matches[0]:
                 matching_index = combo.count() - 1
         if matching_index:
             combo.setCurrentIndex(matching_index)
@@ -8433,13 +9432,13 @@ class MainWindow(QMainWindow):
         except (AutomationError, OSError) as exc:
             QMessageBox.warning(self, "无法查找窗口", str(exc))
             return
-        matches = [
-            window for window in windows
-            if ScriptWorker._window_matches(window, title_contains, process_name)
-        ]
+        matches = ScriptWorker._matching_windows(windows, title_contains, process_name)
         if not matches:
             self.window_result_label.setText(f"未找到（已扫描 {len(windows)} 个可见窗口）")
             self._append_log(f"未找到窗口: {title_contains.strip() or process_name.strip()}")
+            return
+        if len(matches) > 1:
+            self.window_result_label.setText("多个窗口符合匹配条件，请使用唯一的窗口标题")
             return
         window = matches[0]
         for index in range(1, self.window_choice_box.count()):
@@ -8906,6 +9905,7 @@ class MainWindow(QMainWindow):
                 self._schedule_autosave()
                 return
             self.window_task_status.clear()
+            self._window_task_targets.clear()
             self.window_tasks = normalized_tasks
             self.current_file = self._resolve_script_file(filename)
             self._refresh_window_task_list(0)
@@ -8925,6 +9925,8 @@ class MainWindow(QMainWindow):
         if not isinstance(value, dict) or value.get("type") not in TYPE_LABELS:
             raise ValueError("脚本包含无效步骤")
         step_type = str(value["type"])
+        if step_type == "onmyoji_task":
+            return normalize_task_node(value)
         step = default_step(step_type)
         fields_by_type = {
             "click": ("x", "y"),
@@ -8935,10 +9937,15 @@ class MainWindow(QMainWindow):
             "press": ("key",),
             "type": ("text",),
             "wait": ("seconds",),
-            "wait_image": ("image", "confidence", "pixel_similarity", "timeout"),
-            "click_image": ("image", "confidence", "pixel_similarity", "timeout", "offset_x", "offset_y"),
-            "window_wait_image": ("image", "confidence", "pixel_similarity", "timeout"),
-            "window_click_image": ("image", "confidence", "pixel_similarity", "timeout", "offset_x", "offset_y"),
+            "wait_image": ("image", "confidence", "pixel_similarity", "search_region", "timeout"),
+            "click_image": ("image", "confidence", "pixel_similarity", "search_region", "timeout", "offset_x", "offset_y"),
+            "window_wait_image": ("image", "confidence", "pixel_similarity", "search_region", "timeout"),
+            "window_click_image": ("image", "confidence", "pixel_similarity", "search_region", "timeout", "offset_x", "offset_y"),
+            "window_wait_color": ("color_points", "color_tolerance", "require_unique", "search_region", "timeout"),
+            "window_click_color": (
+                "color_points", "color_tolerance", "require_unique", "search_region",
+                "timeout", "offset_x", "offset_y",
+            ),
             "window_detect_yolo": ("model", "target_class", "confidence", "timeout"),
             "window_click_yolo": ("model", "target_class", "confidence", "timeout", "offset_x", "offset_y"),
             "ocr": ("target_text", "confidence", "timeout"),
@@ -8982,6 +9989,21 @@ class MainWindow(QMainWindow):
             if step_type == "window_click_yolo":
                 step["offset_x"] = _safe_int(step.get("offset_x", 0), 0)
                 step["offset_y"] = _safe_int(step.get("offset_y", 0), 0)
+        elif step_type in {"window_wait_color", "window_click_color"}:
+            step["color_points"] = validate_color_points(step.get("color_points", []), allow_empty=True)
+            step["color_tolerance"] = _safe_int(step.get("color_tolerance", 10), 10, 0, 255)
+            step["require_unique"] = bool(step.get("require_unique", True))
+            step["timeout"] = _safe_float(step.get("timeout", 10.0), 10.0, 0.1)
+            step["offset_x"] = _safe_int(step.get("offset_x", 0), 0)
+            step["offset_y"] = _safe_int(step.get("offset_y", 0), 0)
+        if step_type in {
+            "wait_image", "click_image", "window_wait_image", "window_click_image",
+            "window_wait_color", "window_click_color",
+        }:
+            step["search_region"] = validate_region(step.get("search_region"))
+            step["reference_size"], step["scale_mode"] = validate_resolution(
+                value.get("reference_size"), value.get("scale_mode", "none")
+            )
         if step_type == "find_window":
             step["window_timeout"] = _safe_float(step.get("window_timeout", 10.0), 10.0, 0.1)
             # Normalize legacy scripts to the fixed background-only policy.
@@ -9410,11 +10432,30 @@ class MainWindow(QMainWindow):
         self._discarded_changes = answer == QMessageBox.Discard
         return self._discarded_changes
 
+    def _can_start_game_entry(self) -> bool:
+        return (
+            not self._close_requested
+            and self.worker_thread is None
+            and not self.window_task_runs
+            and not self.onmyoji_page.is_running
+        )
+
+    def _can_start_onmyoji(self) -> bool:
+        return (
+            not self._close_requested
+            and self.worker_thread is None
+            and not self.window_task_runs
+            and not self.game_entry_page.is_running
+        )
+
     def _has_running_threads(self) -> bool:
         return bool(
             (self.worker_thread is not None and self.worker_thread.isRunning())
             or any(run["thread"].isRunning() for run in self.window_task_runs.values())
             or self.collection_page.is_running
+            or self.image_color_page.is_running
+            or self.game_entry_page.is_running
+            or self.onmyoji_page.is_running
         )
 
     def _finish_pending_close(self) -> None:
@@ -9433,6 +10474,9 @@ class MainWindow(QMainWindow):
             self._cancel_drag_recording()
             self._cancel_macro_listeners()
             self.collection_page.stop()
+            self.image_color_page.stop()
+            self.game_entry_page.stop()
+            self.onmyoji_page.stop()
             self.annotation_page.save_current_if_dirty()
             if self.worker:
                 self.worker.stop()

@@ -1,5 +1,6 @@
 # Python
 .venv/
+.venv-onmyoji/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -12,6 +13,7 @@ __pycache__/
 .workbuddy/
 
 # PyInstaller and packaged releases
+/artifacts/
 build*/
 dist*/
 *.exe
@@ -21,6 +23,8 @@ dist*/
 *.7z
 *.spec
 !AutomationTool-small.spec
+!onmyoji_pack/dependencies/oashya/tracker.cp310-win_amd64.pyd
+!onmyoji_pack/dependencies/oas_checkin_biggod/platform_tools/adb.exe
 
 # Local runtime data and diagnostics
 *.log

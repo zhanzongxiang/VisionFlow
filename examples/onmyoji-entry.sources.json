@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "name": "阴阳师 · 进入庭院",
+  "reference_size": [725, 408],
+  "scale_mode": "fit",
+  "window": {
+    "title_contains": "MuMu安卓设备",
+    "process_name": "MuMuNxDevice.exe"
+  },
+  "max_seconds": 90,
+  "unknown_seconds": 8,
+  "start_response_seconds": 15,
+  "poll_seconds": 0.5,
+  "states": [
+    {
+      "id": "update_prompt",
+      "name": "更新提示（需人工处理）",
+      "role": "blocked",
+      "targets": [
+        {
+          "source": "000001.png",
+          "crop": [200, 111, 318, 182],
+          "search_region": [175, 90, 375, 226],
+          "confidence": 0.95,
+          "pixel_similarity": 0.95
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "name": "开始界面",
+      "role": "start",
+      "targets": [
+        {
+          "source": "000004.png",
+          "crop": [312, 324, 99, 25],
+          "search_region": [290, 310, 155, 55],
+          "confidence": 0.85,
+          "pixel_similarity": 0.88
+        },
+        {
+          "source": "000004.png",
+          "crop": [258, 282, 208, 24],
+          "search_region": [235, 270, 260, 44],
+          "confidence": 0.9,
+          "pixel_similarity": 0.92
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "name": "加载界面",
+      "role": "loading",
+      "targets": [
+        {
+          "source": "000010.png",
+          "crop": [310, 381, 67, 18],
+          "search_region": [285, 365, 140, 42],
+          "confidence": 0.88,
+          "pixel_similarity": 0.88
+        }
+      ]
+    },
+    {
+      "id": "courtyard",
+      "name": "游戏庭院",
+      "role": "ready",
+      "targets": [
+        {
+          "source": "000366.png",
+          "crop": [598, 3, 107, 34],
+          "search_region": [585, 0, 133, 50],
+          "confidence": 0.88,
+          "pixel_similarity": 0.92
+        },
+        {
+          "source": "000366.png",
+          "crop": [665, 256, 40, 40],
+          "search_region": [651, 246, 66, 66],
+          "confidence": 0.86,
+          "pixel_similarity": 0.89
+        }
+      ]
+    }
+  ]
+}

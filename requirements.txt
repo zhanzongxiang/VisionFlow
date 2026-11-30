@@ -5,3 +5,4 @@ numpy>=1.26
 pynput>=1.7
 rapidocr_onnxruntime>=1.4
 onnxruntime>=1.18
+jsonschema>=4.23,<5

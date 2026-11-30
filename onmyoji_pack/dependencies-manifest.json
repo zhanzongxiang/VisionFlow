@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "wheels": [
+    {
+      "wheel": "oashya-0.0.7-py3-none-any.whl",
+      "sha256": "8ec58533ce3194db36e2eeebe05aae02b322af63a76fec2cd6351da319e7e235",
+      "source": "https://pypi.org/project/oashya/",
+      "license_metadata": "MIT",
+      "binary_abi": "CPython 3.10 Windows x64"
+    },
+    {
+      "wheel": "oas_checkin_biggod-0.0.1-py3-none-any.whl",
+      "sha256": "294209b934395e23aa0a7678740305a586dd2b2b2fe07ae163780b51a586f699",
+      "source": "https://pypi.org/project/oas-checkin-biggod/",
+      "license_metadata": "MIT",
+      "binary_abi": "Android x86_64 / Windows tools"
+    }
+  ],
+  "files": {
+    "oas_checkin_biggod-0.0.1.dist-info/METADATA": "54b9fd31b32c7b1158bfb6d8fdf8d3a34a8ec0767f179591382a091d085532b8",
+    "oas_checkin_biggod-0.0.1.dist-info/RECORD": "8a8dbc58e5b6d2672ea7f59ee6ae6808fcea3dbb19e146f8767ec60e976a016f",
+    "oas_checkin_biggod-0.0.1.dist-info/WHEEL": "6027f0606398322e49870d9f538c8d83012bc9b6f6217e4f13004a57865b741a",
+    "oas_checkin_biggod-0.0.1.dist-info/top_level.txt": "ed5b5378dd57bc0120cae631b59e6ede5be9185f123c98af958854e756433bcb",
+    "oas_checkin_biggod/__init__.py": "82886d5421dc36bd2dc748dd6be44a1a2bdf6d13e9811bf9d063a05cd43f2bda",
+    "oas_checkin_biggod/frida-server-17.6.2-android-x86_64.xz": "20fc2fdb1b55910d1203e2ec5f5c3b82b75a9ca5b192e86887df9f4f6222a71f",
+    "oas_checkin_biggod/platform_tools/AdbWinApi.dll": "a00cf631dd12c82561ffccefdb1a99a27c527253b04f06ca8fc1bb86ba2148c4",
+    "oas_checkin_biggod/platform_tools/AdbWinUsbApi.dll": "e4d72d5ba3bf4b027f1b7a3781aae0b04712c1a52244bea277fb57dd75a85702",
+    "oas_checkin_biggod/platform_tools/NOTICE.txt": "bfedfb7b22c5d204baecbccfbb9a6de6e848ef19f9318088f15769bfbf4b8f79",
+    "oas_checkin_biggod/platform_tools/adb.exe": "56656270da132f44e9cb4fb86a12ba965635c80423d43dcdd944d9fec4ab4622",
+    "oas_checkin_biggod/platform_tools/libwinpthread-1.dll": "6712db9c72a863d6b1f3ba63f183b9f2cf194033c3a03e1b3ecdbdfb94a79b58",
+    "oas_checkin_biggod/platform_tools/mke2fs.conf": "ad58a58dcdd24d85055814ca9cac67db89d4e67c434e96774bdce0d0a007d067",
+    "oas_checkin_biggod/platform_tools/source.properties": "6f16c7815ee0a1b820ca24c8fdad8e26f07da492b22c2b370c6db136425a2136",
+    "oashya-0.0.7.dist-info/METADATA": "b3c7d5dc93aa7de8380c5013e9b86477d4b5f00f0ab4607dd963a4a6dba0dd04",
+    "oashya-0.0.7.dist-info/RECORD": "4b07cee9a47cba334166b48e9d47df81c12f038588b4e5d217eee4571e572222",
+    "oashya-0.0.7.dist-info/WHEEL": "9a0b8c95618c5fe5479cca4a3a38d089d228d6cb1194216ee1ae26069cf5b363",
+    "oashya-0.0.7.dist-info/top_level.txt": "241c26946e23a5ee18f941f4a2585a9da7cfd8bf54500a8ea1ecf96d21430ba7",
+    "oashya/__init__.py": "9cd9f8688e6a85d67211a8d2e407157f2ee11e90ace6468040fa75b04bd6684c",
+    "oashya/labels.py": "d5eb0d6e3a3a7ab145fcdf8419aac7f5a151f14eb0b4b09d248b233bc973ca49",
+    "oashya/oashya_fp32.onnx": "7b5144ce5684526673353375a64169be12472a40f0b5697d4a41c9a9a91e50ca",
+    "oashya/oashya_int8.onnx": "e29af125fb2c4ca877fb65689d50c7da2aa515165d7ba556b9578c2cab8edc49",
+    "oashya/tracker.cp310-win_amd64.pyd": "582a98b6069d8777c1c5d8de1d979d9677d342afa10385712e1f9ef9482dfaca",
+    "oashya/utils.py": "99752738afd0d9e9504bcad73ab03a316fd7583830cf0f5793800df0091e2ca5"
+  }
+}

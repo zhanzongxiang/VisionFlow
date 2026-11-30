@@ -1,0 +1,1200 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/nearaura/OnmyojiAutoScript",
+  "commit": "f1ba2a5c504876b200a8bf4416a94c5631a870bb",
+  "license": "GPL-3.0",
+  "reference_size": [
+    1280,
+    720
+  ],
+  "files": {
+    "LICENSE": {
+      "git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "module/atom/image.py": {
+      "git_blob": "edf380d067c77f5790f9a68a4a6ac9f4d4c4b867",
+      "sha256": "2311bbbd10920ad545f7af526d4dcd57bfea933bf7bddd36538acb9ffe9afe63"
+    },
+    "tasks/Component/config_scheduler.py": {
+      "git_blob": "dbf149c7efdc46391b61008f0a67425f327a9961",
+      "sha256": "5b05654dce98f0bb5cf7a0237ea8c876be8407fbbb5a7ef082a371999dd7d0d5"
+    },
+    "tasks/DailyTrifles/assets.py": {
+      "git_blob": "c7e34366e89edc4aad461b6c935039f4851bd1bc",
+      "sha256": "084d447a9802ba74cf9fc1403fe6e9593848d3e869adb5561fed0b1c5eaa4343"
+    },
+    "tasks/DailyTrifles/config.py": {
+      "git_blob": "d0d6195be98998a0d6c28d98e6f57e34aa8a2e36",
+      "sha256": "32ea89dffe940d7d5b23d0a9ac105e7bcdce173dcf0ef5e8eaa72cf9b0657cda"
+    },
+    "tasks/DailyTrifles/love/Screenshots_click_bless.png": {
+      "git_blob": "6d08b08985f0db8714f3d26bbc1ceae34c0ad914",
+      "sha256": "0e5e05b6cf6ccc8d5e82b38ad69410534f1efe60bcbdd65be71136f8caad3e9c"
+    },
+    "tasks/DailyTrifles/love/Screenshots_luck_title.png": {
+      "git_blob": "50457b6005c107d02ba8466d61192bd69e493e71",
+      "sha256": "9645f1074ce803c091146220eaf57eafdc7825d2892d593b6edce98cd8bcae92"
+    },
+    "tasks/DailyTrifles/love/Screenshots_one_click_bless.png": {
+      "git_blob": "ea290086ed8d8cd06c78243eed2c90d7ea216afb",
+      "sha256": "be8eea9060fc18cf8dc207fcf0c008b22a2ecbb5ed1c5daf287471500941918b"
+    },
+    "tasks/DailyTrifles/love/friendship_up.png": {
+      "git_blob": "3c7d8ae51c32e7efc5fc8ea28e9d64c38c4932e5",
+      "sha256": "d921bca78062a764960805d934f0885628ba32940f1fbe245c321596648b8522"
+    },
+    "tasks/DailyTrifles/love/love_friend_tab.png": {
+      "git_blob": "8713a39553e40013d930f0ada448143062b0d401",
+      "sha256": "f15838954375c6137717641a3e7b0a09a2a70e6391328fe3c25bc6a89a79bb54"
+    },
+    "tasks/DailyTrifles/love/love_l_collect.png": {
+      "git_blob": "3cfa71d4bfaa721e73521a17053102718e4c4e69",
+      "sha256": "0869714177dd23add730a17686a82a2b51cbd7c49b5666e946cf034cb4814637"
+    },
+    "tasks/DailyTrifles/love/love_l_friends.png": {
+      "git_blob": "8a9872be9920e10e826694e21d0d7c567a52cc50",
+      "sha256": "5d7cc461f9bddbe5bdd26f27892e42dcd869fd71dd7144b5a950d818edfd6135"
+    },
+    "tasks/DailyTrifles/love/love_l_love.png": {
+      "git_blob": "035c1d748f766fb0fdeaedff7206ed1aadda5e64",
+      "sha256": "fec0d639ca35bf9c5e87dc0461311185eb1aad33cacada4a4af09493971b5313"
+    },
+    "tasks/DailyTrifles/script_task.py": {
+      "git_blob": "5748afb6d7d21a3c1ffdc571ea8ce1bf475ea437",
+      "sha256": "14f2765e6bcccf202aa2b31d1a4501cf025d055deee630ee4a92c0b38fde2192"
+    },
+    "tasks/DailyTrifles/store/store_gift_recommend.png": {
+      "git_blob": "5c44488bfa221bf9ffe57a684b625397d6de907f",
+      "sha256": "7bbefc255aadc95d910019ae41ca721b02f04764495993c999be54a75cd9a6e1"
+    },
+    "tasks/DailyTrifles/store/store_gift_sign.png": {
+      "git_blob": "72bbd82aa14c4a4a6408baf11312dd6a18cbbfd7",
+      "sha256": "712c7b5e2feb31dc53e96b390cf68c01067bad52907aaea34a09c3ce690a00c7"
+    },
+    "tasks/DailyTrifles/store/store_room_gift.png": {
+      "git_blob": "2ce18c2f8cceeb65e134b356e381c1be75a1b2b1",
+      "sha256": "8d270122119a9e2117cf2f42395a8f5d704808017ca516b52c10a20f22372d64"
+    },
+    "tasks/GameUi/additional/additional_ad_close_red.png": {
+      "git_blob": "01e59305fe3d812494f6da0162d896ee0e7f01c4",
+      "sha256": "3c19bfcc38fb404f59c9c9b6fda3792323e8cfdbdd3463f71f56b37862d6ff93"
+    },
+    "tasks/GameUi/assets.py": {
+      "git_blob": "982b9f2d3df4d662cf2bcc7ef152507b1f7ac886",
+      "sha256": "576a7dcdbccb6a7c2df0799e9e405fe6aa8038348aa7ad443034c171ee0f1d0b"
+    },
+    "tasks/GameUi/default_pages.py": {
+      "git_blob": "b812840ceca5dd34f70b603c3520110f045791b6",
+      "sha256": "c6da4ba1904eb585fcc9fa7adc4d709d097a13fc324a4f37fe032629c47f066f"
+    },
+    "tasks/GameUi/page/page_back_daily.png": {
+      "git_blob": "f27f444dc533b5c46b9730959014aa1483df5917",
+      "sha256": "445f077e7c6da40a0fb39156da15ecedbcdf125a11105135968d950d8b01f812"
+    },
+    "tasks/GameUi/page/page_check_daily.png": {
+      "git_blob": "6316a5c2f6a278b4e961369840bedc8ebd6dd279",
+      "sha256": "171e4a167aea9af0b11bbb8ca8186f6d4308ec2698edf414467c6386b50415ae"
+    },
+    "tasks/GameUi/page/page_check_friends.png": {
+      "git_blob": "75b5354ece6b5c180f3e7ed159adc38aae2b4e42",
+      "sha256": "6dbaa2a85843be8ab80c5915d99d9432bab0dc89db393bfcb5f51619a91add52"
+    },
+    "tasks/GameUi/page/page_check_main.png": {
+      "git_blob": "ec092cf0c7d351c75fc98971c6d323493b9301e3",
+      "sha256": "b904b1cf22848c411d71a86067c00557b4703fbd9fcf0f5ac28319cc0fa0459c"
+    },
+    "tasks/GameUi/page/page_check_mall.png": {
+      "git_blob": "d429ee30d3f53802ddd103f59ef4585a91dedbb9",
+      "sha256": "564a2c2abaf7e0e2a8275189f2ede012cfecb1179e956585690254aa5f9e1108"
+    },
+    "tasks/GameUi/page/page_check_mall_purple.png": {
+      "git_blob": "f6766029c21fb4f0101b29bdace09ce4b3ed6c97",
+      "sha256": "9201ab8be381294c32ff8266149a84ba9ea49394db2d7324522c5e9d9dbed10d"
+    },
+    "tasks/GameUi/page/page_check_mall_recommend.png": {
+      "git_blob": "ab265202b07d09757e09bba7cda235b7b4cca84e",
+      "sha256": "3e3c960a5b19465dea45c755ecb65d12a7291687b4c665df98dd77f0fa31a564"
+    },
+    "tasks/GameUi/page/page_main_goto_daily.png": {
+      "git_blob": "30bb9b025b4c882b51dcbbc486d069ae486e4b4b",
+      "sha256": "d5c1a1eb26f1c664a883e531ce5e0658983c03bcb3dadee11bc039029e136a7f"
+    },
+    "tasks/GameUi/page/page_main_goto_friends.png": {
+      "git_blob": "d031dbd236b11cda76549ad3021b5fac30b30519",
+      "sha256": "0961d394967f624dd395a909763f7c401fa3add447637a8569475cc7c0c12e9c"
+    },
+    "tasks/GameUi/page/page_main_goto_mall.png": {
+      "git_blob": "c018a923be7289a0ba94bb46fc85a2b403a49b8d",
+      "sha256": "2f1f9012d595bd8e08949897ff9e61d2c2fa3c6fa88889b44390b7d6d2d7a5b4"
+    },
+    "tasks/GameUi/page/page_main_scroll_close.png": {
+      "git_blob": "ba1c1e338035fca7134d61a5fda2448307dde924",
+      "sha256": "9e42efa657f2450e8e82ccbe1cd9bcdd257f3d9520b529cd888062d32ca6b874"
+    },
+    "tasks/GlobalGame/assets.py": {
+      "git_blob": "b49df54110095c841cb11c848d2a6ad2abf82a57",
+      "sha256": "f347cdda03bbd57d1d2c9f3adf701494bf6d9403ad70715e092759fedcdfcb3a"
+    },
+    "tasks/GlobalGame/gg/gg_network_abnormal.png": {
+      "git_blob": "c5fbb54072ee65cb69811e6bdc58f5a708314a7f",
+      "sha256": "0e45fdcd9a4042066b2ff1bdd6b88002bc1b670e2e27919e19dc5e370d2dcb95"
+    },
+    "tasks/GlobalGame/gg/gg_network_error.png": {
+      "git_blob": "15cf198895ec267df7ea16e8f28bebd08bf5faac",
+      "sha256": "f86d441a1b2b20dedb953950f17b3b571e267142a96ad8dadd79e137a1e5bed8"
+    },
+    "tasks/GlobalGame/ui/ui_ui_back_circle.png": {
+      "git_blob": "f672fefa2b8427e350d26b6876dc80951356b570",
+      "sha256": "c1879d8ed1d8a5bd4610fc469b5d6af55b67e2f1ddf8174e258c563b1fb28c39"
+    },
+    "tasks/GlobalGame/ui/ui_ui_back_red.png": {
+      "git_blob": "cb500fc39d8978ab1ea51dc19b6d3bc9181f2934",
+      "sha256": "34d620166aced49a5539a7940e0efaf6f8bdca8d84e79371921cffdcf22551ef"
+    },
+    "tasks/GlobalGame/ui/ui_ui_back_yellow.png": {
+      "git_blob": "66a98e13e113cb85b0b8d6959e260cae3c76e04e",
+      "sha256": "0e29601d15be581a312ed5a88349119ed30eacc59a0beac1e78751423d9a4018"
+    },
+    "tasks/GlobalGame/ui/ui_ui_reward.png": {
+      "git_blob": "5c543ca30ed49446c880c08a233ffeb8e4ab3442",
+      "sha256": "0d530dec14ba46f14b27bb426975cf8408e8143509c1ef464ad67ae780abc7aa"
+    },
+    "tasks/Pets/assets.py": {
+      "git_blob": "ca8769f30521547b5030381573af6b384ad18337",
+      "sha256": "5ffcab2253173ca065e0d6723f169caf1369b08b2c5312ab5bbee5d75c5ca49c"
+    },
+    "tasks/Pets/config.py": {
+      "git_blob": "8381fe033311b1a7b641117b90cd00d9fa9d3bd6",
+      "sha256": "e1cbcc3b5365b245c4d693ee190977f94fd1bfe59f11cf024c63c6d527e4fba6"
+    },
+    "tasks/Pets/pet/pet_pet_claw.png": {
+      "git_blob": "180e5a4f3497345408174c1f5f3af60e3f098fde",
+      "sha256": "cfffc147ab8d1fa1f7ea751722105544aece67e6f61168708a40f8ba8504d912"
+    },
+    "tasks/Pets/pet/pet_pet_exit.png": {
+      "git_blob": "6e4d32c4a0593ae34c4d755ed997b5592364c333",
+      "sha256": "f0aa7ea98db3cfbbf0b035700d1e1b8f715c51b594fd1934986adce138740589"
+    },
+    "tasks/Pets/pet/pet_pet_feast.png": {
+      "git_blob": "8fb759cfd5d54906023d0c7e9e4719daf462e907",
+      "sha256": "dcd9faa365acbf1cce546c36e863baf9aa7bce27f5988b449331f716f25d41cd"
+    },
+    "tasks/Pets/pet/pet_pet_feed.png": {
+      "git_blob": "04a5649c1b88e5f6e0fbbbad285bb1579a890534",
+      "sha256": "de60d42bc97e5b0ff9411da2a0be98e51e0cde9ada728d227631e25e21b504fe"
+    },
+    "tasks/Pets/pet/pet_pet_house.png": {
+      "git_blob": "5d16294e3c649026a591a3c5a57879ba93f96bbe",
+      "sha256": "35ea54840083c7adc3857613d430120d2eb2ffd59de63665bbbe7874e9e09435"
+    },
+    "tasks/Pets/pet/pet_pet_skip.png": {
+      "git_blob": "dd329f00c2f096d64fecdd3f8acb46c8065ff787",
+      "sha256": "f0ec27342029ff5f4d015640fb8bc442255469cd9d80a70a7cf0e3510767c657"
+    },
+    "tasks/Pets/script_task.py": {
+      "git_blob": "e6f197e4bcc562563801fb83a087044837739541",
+      "sha256": "7a7cbb478b6731327d68806196a674350a81ec3f6adc084bc1bd98b7151bf50c"
+    },
+    "tasks/TalismanPass/assets.py": {
+      "git_blob": "caf443e3eed45feae92c57f63472176c0173a4cb",
+      "sha256": "01706f557af3ba25ea1eeedf7f12ed24f31f404e0878e1c24a9fc47e30e86690"
+    },
+    "tasks/TalismanPass/config.py": {
+      "git_blob": "6f1ee65c726884a57aa2c246ba6267160928596c",
+      "sha256": "66d8e4f980f00c0c135ed2c6916c82250e64c455b87001a009f1129149dfcd30"
+    },
+    "tasks/TalismanPass/script_task.py": {
+      "git_blob": "ebc8d3a6651656f9fd296ebd373741c53d8cb171",
+      "sha256": "66bb7d56e7ac8e7046adff6fa2f807bd01553f2eae986e9a06f6c5978104cfca"
+    },
+    "tasks/TalismanPass/tp/tp_overflow_confirme.png": {
+      "git_blob": "10aebdc2b6a7042703626e8247005943dc54d833",
+      "sha256": "457fa83b70bf003192cfea27374eb9902226858060022669fbf02f44b4720926"
+    },
+    "tasks/TalismanPass/tp/tp_red_point_level.png": {
+      "git_blob": "b318aa18b0c5f82eb0b71eee7d789cdebbf79cb5",
+      "sha256": "f560d8fb8f38dc2b729d3bc01370acf501211af11ff1846c90a14d97ef6640df"
+    },
+    "tasks/TalismanPass/tp/tp_task_tab.png": {
+      "git_blob": "2ad62cdbd1ad4beb610a5a02cf9ac36ac4350714",
+      "sha256": "8c9208bcca4647c1066c85fbd59cfc966563b45d29d3122814217cbb29132ebd"
+    },
+    "tasks/TalismanPass/tp/tp_tp_exp.png": {
+      "git_blob": "540d3ff2e3e7dc218220752e949551db1d494c94",
+      "sha256": "1c04bb34f07d110d2637b5ba072bdb6afef8265f4e3c0d37b6cbe4b3de1ee037"
+    },
+    "tasks/TalismanPass/tp/tp_tp_get_all.png": {
+      "git_blob": "589e9aafae1c2a0b5786116839e7e97f5ed17e1b",
+      "sha256": "477541568680baa3fef6a1a0e96ff5a72703989bc86de49e4a132a10de994870"
+    },
+    "tasks/TalismanPass/tp/tp_tp_goto.png": {
+      "git_blob": "4badd7a664d55414b77465046a0c0ef3c96bfed2",
+      "sha256": "8f6c0c9f499a6917a45444bbcaae6a782422ee07cef9b99b0dc36a42f8faab0a"
+    },
+    "tasks/TalismanPass/tp/tp_tp_level_1.png": {
+      "git_blob": "0a016686f5eac0fdfa66777aadd7864ee8efce64",
+      "sha256": "7acd9312f0ffa8fd487799f24c7bd568246d952c9cd9091df5b677e9b5e3a993"
+    },
+    "tasks/TalismanPass/tp/tp_tp_level_2.png": {
+      "git_blob": "795b177a2019d2a5cbb74c75b0d9afdf3a77eeaf",
+      "sha256": "401ca2e1888e90cb2b10a0221433971beae1d0dadea6ea70572efebfd9552f2a"
+    },
+    "tasks/TalismanPass/tp/tp_tp_level_3.png": {
+      "git_blob": "f06fe667c22e61cd72515f3832ce477bb22cef65",
+      "sha256": "76ebbd24096c7b247f1fa0854386dd3295331a89a9fc33fb60089261c421e279"
+    },
+    "tasks/TalismanPass/tp/tp_tp_soul_1.png": {
+      "git_blob": "086f6d62e7bef126227cebfe4a35913a7a31ffdf",
+      "sha256": "76aa83a7254f8333283a665609ff7199acedc3355b7526014f37e34c85869f39"
+    },
+    "tasks/TalismanPass/tp/tp_tp_soul_2.png": {
+      "git_blob": "9dbb9e322be294a26d8d336838f1d168273a398d",
+      "sha256": "aebf4202cd2789700c5e3ddb6e0f3f0570ace20c19e061c7567244f25cde9626"
+    },
+    "tasks/TalismanPass/tp/tp_tp_soul_3.png": {
+      "git_blob": "465b08284b90575ec21e3bd019425eacb97aa0de",
+      "sha256": "412ff9f001a910293d07c4bce3106d08a8b2ac76904a1ab81429e81e08eaaaa2"
+    },
+    "tasks/base_task.py": {
+      "git_blob": "15ee95f9d87a38ac77a318b87e8799221a42516b",
+      "sha256": "6d8849bcfdb368a012b9e19e37d446ed3022dad39974ab6eb237c959c43b4c20"
+    }
+  },
+  "rules": {
+    "I_AD_CLOSE_RED": {
+      "roi_front": [
+        993,
+        130,
+        33,
+        36
+      ],
+      "roi_back": [
+        953,
+        91,
+        215,
+        121
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GameUi/additional/additional_ad_close_red.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_CHECK_MAIN": {
+      "roi_front": [
+        807,
+        108,
+        76,
+        45
+      ],
+      "roi_back": [
+        49,
+        98,
+        1033,
+        74
+      ],
+      "threshold": 0.95,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_check_main.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_MAIN_SCROLL_CLOSE": {
+      "roi_front": [
+        1181,
+        634,
+        28,
+        39
+      ],
+      "roi_back": [
+        1162,
+        595,
+        77,
+        112
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_main_scroll_close.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_MAIN_GOTO_FRIENDS": {
+      "roi_front": [
+        845,
+        590,
+        55,
+        55
+      ],
+      "roi_back": [
+        845,
+        590,
+        120,
+        100
+      ],
+      "threshold": 0.7,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_main_goto_friends.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_MAIN_GOTO_DAILY": {
+      "roi_front": [
+        790,
+        618,
+        49,
+        40
+      ],
+      "roi_back": [
+        735,
+        590,
+        120,
+        100
+      ],
+      "threshold": 0.7,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_main_goto_daily.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_MAIN_GOTO_MALL": {
+      "roi_front": [
+        664,
+        661,
+        40,
+        18
+      ],
+      "roi_back": [
+        601,
+        613,
+        163,
+        78
+      ],
+      "threshold": 0.7,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_main_goto_mall.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_CHECK_FRIENDS": {
+      "roi_front": [
+        27,
+        251,
+        29,
+        47
+      ],
+      "roi_back": [
+        5,
+        216,
+        86,
+        106
+      ],
+      "threshold": 0.7,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_check_friends.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_CHECK_DAILY": {
+      "roi_front": [
+        28,
+        515,
+        58,
+        62
+      ],
+      "roi_back": [
+        1,
+        487,
+        154,
+        145
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_check_daily.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_CHECK_MALL": {
+      "roi_front": [
+        1087,
+        413,
+        47,
+        114
+      ],
+      "roi_back": [
+        1043,
+        397,
+        116,
+        155
+      ],
+      "threshold": 0.6,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_check_mall.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_CHECK_MALL_PURPLE": {
+      "roi_front": [
+        231,
+        455,
+        131,
+        78
+      ],
+      "roi_back": [
+        201,
+        432,
+        185,
+        121
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_check_mall_purple.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_CHECK_MALL_RECOMMEND": {
+      "roi_front": [
+        930,
+        12,
+        42,
+        37
+      ],
+      "roi_back": [
+        905,
+        0,
+        100,
+        100
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_check_mall_recommend.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_BACK_DAILY": {
+      "roi_front": [
+        33,
+        13,
+        39,
+        50
+      ],
+      "roi_back": [
+        33,
+        13,
+        39,
+        50
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GameUi/page/page_back_daily.png",
+      "kind": "RuleImage",
+      "source": "tasks/GameUi/assets.py"
+    },
+    "I_NETWORK_ABNORMAL": {
+      "roi_front": [
+        583,
+        330,
+        221,
+        67
+      ],
+      "roi_back": [
+        583,
+        330,
+        221,
+        67
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GlobalGame/gg/gg_network_abnormal.png",
+      "kind": "RuleImage",
+      "source": "tasks/GlobalGame/assets.py"
+    },
+    "I_NETWORK_ERROR": {
+      "roi_front": [
+        431,
+        253,
+        416,
+        208
+      ],
+      "roi_back": [
+        431,
+        253,
+        416,
+        208
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GlobalGame/gg/gg_network_error.png",
+      "kind": "RuleImage",
+      "source": "tasks/GlobalGame/assets.py"
+    },
+    "I_UI_REWARD": {
+      "roi_front": [
+        530,
+        126,
+        211,
+        66
+      ],
+      "roi_back": [
+        464,
+        69,
+        352,
+        303
+      ],
+      "threshold": 0.73,
+      "method": "Template matching",
+      "file": "tasks/GlobalGame/ui/ui_ui_reward.png",
+      "kind": "RuleImage",
+      "source": "tasks/GlobalGame/assets.py"
+    },
+    "I_UI_BACK_RED": {
+      "roi_front": [
+        1041,
+        111,
+        34,
+        38
+      ],
+      "roi_back": [
+        877,
+        15,
+        383,
+        254
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GlobalGame/ui/ui_ui_back_red.png",
+      "kind": "RuleImage",
+      "source": "tasks/GlobalGame/assets.py"
+    },
+    "I_UI_BACK_YELLOW": {
+      "roi_front": [
+        26,
+        17,
+        47,
+        46
+      ],
+      "roi_back": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GlobalGame/ui/ui_ui_back_yellow.png",
+      "kind": "RuleImage",
+      "source": "tasks/GlobalGame/assets.py"
+    },
+    "I_UI_BACK_CIRCLE": {
+      "roi_front": [
+        24,
+        21,
+        36,
+        39
+      ],
+      "roi_back": [
+        0,
+        0,
+        95,
+        101
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/GlobalGame/ui/ui_ui_back_circle.png",
+      "kind": "RuleImage",
+      "source": "tasks/GlobalGame/assets.py"
+    },
+    "I_PET_HOUSE": {
+      "roi_front": [
+        1012,
+        414,
+        56,
+        25
+      ],
+      "roi_back": [
+        952,
+        412,
+        144,
+        60
+      ],
+      "threshold": 0.7,
+      "method": "Template matching",
+      "file": "tasks/Pets/pet/pet_pet_house.png",
+      "kind": "RuleImage",
+      "source": "tasks/Pets/assets.py"
+    },
+    "I_PET_CLAW": {
+      "roi_front": [
+        1171,
+        625,
+        55,
+        56
+      ],
+      "roi_back": [
+        1171,
+        625,
+        55,
+        56
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/Pets/pet/pet_pet_claw.png",
+      "kind": "RuleImage",
+      "source": "tasks/Pets/assets.py"
+    },
+    "I_PET_FEAST": {
+      "roi_front": [
+        849,
+        624,
+        69,
+        49
+      ],
+      "roi_back": [
+        849,
+        624,
+        69,
+        49
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/Pets/pet/pet_pet_feast.png",
+      "kind": "RuleImage",
+      "source": "tasks/Pets/assets.py"
+    },
+    "I_PET_FEED": {
+      "roi_front": [
+        899,
+        511,
+        79,
+        68
+      ],
+      "roi_back": [
+        884,
+        485,
+        127,
+        123
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/Pets/pet/pet_pet_feed.png",
+      "kind": "RuleImage",
+      "source": "tasks/Pets/assets.py"
+    },
+    "I_PET_SKIP": {
+      "roi_front": [
+        1089,
+        119,
+        72,
+        41
+      ],
+      "roi_back": [
+        999,
+        42,
+        242,
+        147
+      ],
+      "threshold": 0.65,
+      "method": "Template matching",
+      "file": "tasks/Pets/pet/pet_pet_skip.png",
+      "kind": "RuleImage",
+      "source": "tasks/Pets/assets.py"
+    },
+    "I_PET_EXIT": {
+      "roi_front": [
+        30,
+        25,
+        39,
+        33
+      ],
+      "roi_back": [
+        30,
+        25,
+        39,
+        33
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/Pets/pet/pet_pet_exit.png",
+      "kind": "RuleImage",
+      "source": "tasks/Pets/assets.py"
+    },
+    "O_PET_FEED_AP": {
+      "roi": [
+        817,
+        538,
+        57,
+        33
+      ],
+      "area": [
+        817,
+        538,
+        57,
+        33
+      ],
+      "mode": "Digit",
+      "method": "Default",
+      "keyword": "",
+      "name": "pet_feed_ap",
+      "kind": "RuleOcr",
+      "source": "tasks/Pets/assets.py"
+    },
+    "I_L_FRIENDS": {
+      "roi_front": [
+        67,
+        625,
+        70,
+        72
+      ],
+      "roi_back": [
+        67,
+        625,
+        70,
+        72
+      ],
+      "threshold": 0.9,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/love/love_l_friends.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_L_LOVE": {
+      "roi_front": [
+        123,
+        625,
+        67,
+        72
+      ],
+      "roi_back": [
+        123,
+        625,
+        67,
+        72
+      ],
+      "threshold": 0.9,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/love/love_l_love.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_L_COLLECT": {
+      "roi_front": [
+        47,
+        537,
+        129,
+        56
+      ],
+      "roi_back": [
+        47,
+        537,
+        129,
+        56
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/love/love_l_collect.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_ONE_CLICK_BLESS": {
+      "roi_front": [
+        1115,
+        500,
+        93,
+        33
+      ],
+      "roi_back": [
+        1115,
+        500,
+        93,
+        33
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/love/Screenshots_one_click_bless.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_CLICK_BLESS": {
+      "roi_front": [
+        617,
+        442,
+        92,
+        39
+      ],
+      "roi_back": [
+        617,
+        442,
+        92,
+        39
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/love/Screenshots_click_bless.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_LUCK_TITLE": {
+      "roi_front": [
+        600,
+        52,
+        131,
+        67
+      ],
+      "roi_back": [
+        600,
+        52,
+        131,
+        67
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/love/Screenshots_luck_title.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_FRIENDSHIP_UP": {
+      "roi_front": [
+        1147,
+        80,
+        27,
+        28
+      ],
+      "roi_back": [
+        1147,
+        80,
+        27,
+        28
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/love/friendship_up.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_FRIEND_TAB": {
+      "roi_front": [
+        143,
+        95,
+        97,
+        49
+      ],
+      "roi_back": [
+        119,
+        82,
+        151,
+        70
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/love/love_friend_tab.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_ROOM_GIFT": {
+      "roi_front": [
+        1138,
+        658,
+        52,
+        40
+      ],
+      "roi_back": [
+        1119,
+        621,
+        103,
+        94
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/store/store_room_gift.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_GIFT_RECOMMEND": {
+      "roi_front": [
+        1183,
+        454,
+        53,
+        64
+      ],
+      "roi_back": [
+        1162,
+        77,
+        98,
+        457
+      ],
+      "threshold": 0.7,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/store/store_gift_recommend.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_GIFT_SIGN": {
+      "roi_front": [
+        186,
+        191,
+        115,
+        83
+      ],
+      "roi_back": [
+        130,
+        129,
+        891,
+        473
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/DailyTrifles/store/store_gift_sign.png",
+      "kind": "RuleImage",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "O_LUCK_MSG": {
+      "roi": [
+        15,
+        38,
+        70,
+        70
+      ],
+      "area": [
+        15,
+        38,
+        70,
+        70
+      ],
+      "mode": "Single",
+      "method": "Default",
+      "keyword": "吉闻",
+      "name": "luck_msg",
+      "kind": "RuleOcr",
+      "source": "tasks/DailyTrifles/assets.py"
+    },
+    "I_TP_GET_ALL": {
+      "roi_front": [
+        903,
+        599,
+        70,
+        71
+      ],
+      "roi_back": [
+        903,
+        599,
+        70,
+        71
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_get_all.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_RED_POINT_LEVEL": {
+      "roi_front": [
+        1232,
+        170,
+        13,
+        13
+      ],
+      "roi_back": [
+        1202,
+        156,
+        58,
+        65
+      ],
+      "threshold": 0.7,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_red_point_level.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_LEVEL_1": {
+      "roi_front": [
+        203,
+        435,
+        122,
+        59
+      ],
+      "roi_back": [
+        203,
+        435,
+        122,
+        59
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_level_1.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_LEVEL_2": {
+      "roi_front": [
+        577,
+        435,
+        122,
+        55
+      ],
+      "roi_back": [
+        577,
+        435,
+        122,
+        55
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_level_2.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_LEVEL_3": {
+      "roi_front": [
+        967,
+        433,
+        109,
+        61
+      ],
+      "roi_back": [
+        967,
+        433,
+        109,
+        61
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_level_3.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_GOTO": {
+      "roi_front": [
+        995,
+        254,
+        85,
+        34
+      ],
+      "roi_back": [
+        928,
+        219,
+        206,
+        315
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_goto.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_EXP": {
+      "roi_front": [
+        922,
+        254,
+        32,
+        36
+      ],
+      "roi_back": [
+        884,
+        215,
+        100,
+        331
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_exp.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_OVERFLOW_CONFIRME": {
+      "roi_front": [
+        585,
+        410,
+        116,
+        44
+      ],
+      "roi_back": [
+        585,
+        410,
+        116,
+        44
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_overflow_confirme.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_SOUL_1": {
+      "roi_front": [
+        248,
+        501,
+        34,
+        37
+      ],
+      "roi_back": [
+        165,
+        389,
+        929,
+        168
+      ],
+      "threshold": 0.7,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_soul_1.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_SOUL_2": {
+      "roi_front": [
+        582,
+        438,
+        115,
+        48
+      ],
+      "roi_back": [
+        570,
+        427,
+        139,
+        71
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_soul_2.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_SOUL_3": {
+      "roi_front": [
+        313,
+        489,
+        188,
+        33
+      ],
+      "roi_back": [
+        302,
+        472,
+        216,
+        60
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_tp_soul_3.png",
+      "kind": "RuleImage",
+      "source": "tasks/TalismanPass/assets.py"
+    },
+    "I_TP_TASK_TAB": {
+      "kind": "RuleImage",
+      "roi_front": [
+        1198,
+        328,
+        36,
+        73
+      ],
+      "roi_back": [
+        1185,
+        307,
+        64,
+        117
+      ],
+      "threshold": 0.8,
+      "method": "Template matching",
+      "file": "tasks/TalismanPass/tp/tp_task_tab.png",
+      "source": "tasks/TalismanPass/script_task.py"
+    }
+  },
+  "modifications": "Originals unmodified. VisionFlow adapts bounded workflows, BGR matching, IPC, cancellation, results and scheduling separately."
+}

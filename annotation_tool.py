@@ -27,6 +27,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QSizePolicy,
+    QScrollArea,
     QSplitter,
     QVBoxLayout,
     QWidget,
@@ -697,10 +698,12 @@ class AnnotationPage(QWidget):
         center_layout.addLayout(navigation)
 
         right = QWidget()
+        right.setMinimumWidth(270)
         right_layout = QVBoxLayout(right)
         right_layout.setContentsMargins(6, 4, 12, 12)
         right_layout.setSpacing(9)
         class_group = QGroupBox("类别")
+        class_group.setMinimumHeight(185)
         class_layout = QVBoxLayout(class_group)
         class_row = QHBoxLayout()
         self.class_edit = QLineEdit()
@@ -710,6 +713,7 @@ class AnnotationPage(QWidget):
         class_row.addWidget(self.add_class_button)
         class_layout.addLayout(class_row)
         self.class_list = QListWidget()
+        self.class_list.setMinimumHeight(44)
         self.class_list.setMaximumHeight(140)
         class_layout.addWidget(self.class_list)
         class_actions = QHBoxLayout()
@@ -756,8 +760,18 @@ class AnnotationPage(QWidget):
 
         splitter.addWidget(left)
         splitter.addWidget(center)
-        splitter.addWidget(right)
-        splitter.setSizes([220, 700, 260])
+        right_scroll = QScrollArea()
+        right_scroll.setObjectName("annotationInspectorScroll")
+        right_scroll.setWidgetResizable(True)
+        right_scroll.setFrameShape(QScrollArea.NoFrame)
+        right_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        right_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        right_scroll.setMinimumWidth(270)
+        right_scroll.viewport().setStyleSheet("background: #151e27;")
+        right.setMinimumHeight(430)
+        right_scroll.setWidget(right)
+        splitter.addWidget(right_scroll)
+        splitter.setSizes([220, 560, 290])
         splitter.setStretchFactor(0, 0)
         splitter.setStretchFactor(1, 1)
         splitter.setStretchFactor(2, 0)

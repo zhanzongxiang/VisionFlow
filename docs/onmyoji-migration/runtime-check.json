@@ -1,0 +1,631 @@
+{
+  "source_files": 2728,
+  "fingerprint": "8d0d2225b928b59acb98ffff8cfb2d95c512ebc503c97af5d0fcbccba52e9225",
+  "python": "3.10.20 (main, Jun 23 2026, 15:19:56) [MSC v.1944 64 bit (AMD64)]",
+  "tasks": {
+    "Orochi": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Sougenbi": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "FallenSun": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "EternitySea": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "SixRealms": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "OtherWorldTwilight": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "DailyTrifles": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "AreaBoss": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "GoldYoukai": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "ExperienceYoukai": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Nian": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "TalismanPass": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "DemonEncounter": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Pets": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "SoulsTidy": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Delegation": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "WantedQuests": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Tako": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "AutoCheckinBigGod": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "BondlingFairyland": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "EvoZone": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "GoryouRealm": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Exploration": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Hyakkiyakou": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "HeroTest": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "FindJade": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "MemoryScrolls": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "KekkaiUtilize": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "KekkaiActivation": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "RealmRaid": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "RyouToppa": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Dokan": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "CollectiveMissions": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Hunt": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "AbyssShadows": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "GuildBanquet": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "DemonRetreat": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "GuildActivityMonitor": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "TrueOrochi": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "RichMan": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Secret": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "WeeklyTrifles": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "MysteryShop": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Duel": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "ActivityShikigami": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "MetaDemon": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "FrogBoss": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "FloatParade": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "Quiz": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "KittyShop": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "DyeTrials": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "BudokaiTournament": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    }
+  },
+  "utilities": {
+    "Restart": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    },
+    "GotoMain": {
+      "configuration": true,
+      "import": true,
+      "construction": true,
+      "live_game": false
+    }
+  },
+  "upstream_missing_assets": [
+    {
+      "source": "tasks/AbyssShadows/assets.py",
+      "rule": "I_RYOU_ABYSS_SHADOWS",
+      "file": "./tasks/AbyssShadows/res/res_ryou_abyss_shadows.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/AbyssShadows/assets.py",
+      "rule": "I_OPEN_ABYSS_SHADOWS",
+      "file": "./tasks/AbyssShadows/res/res_open_abyss_shadows.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/ActivityShikigami/assets.py",
+      "rule": "I_PASS_8",
+      "file": "./tasks/ActivityShikigami/fire/fire_pass_8.png",
+      "upstream_missing": true,
+      "known_adapter": "fixed-coordinate use; no template load",
+      "code_references": [
+        "tasks/ActivityShikigami/script_task.py:219"
+      ],
+      "classification": "coordinate_only"
+    },
+    {
+      "source": "tasks/ActivityShikigami/assets.py",
+      "rule": "I_PASS_10",
+      "file": "./tasks/ActivityShikigami/fire/fire_pass_10.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/ActivityShikigami/assets.py",
+      "rule": "I_PASS_11",
+      "file": "./tasks/ActivityShikigami/fire/fire_pass_11.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/BudokaiTournament/assets.py",
+      "rule": "I_ITEM_5",
+      "file": "./tasks/BudokaiTournament/bt/bt_item_5.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/BudokaiTournament/assets.py",
+      "rule": "I_ITEM_6",
+      "file": "./tasks/BudokaiTournament/bt/bt_item_6.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/BudokaiTournament/assets.py",
+      "rule": "I_ITEM_7",
+      "file": "./tasks/BudokaiTournament/bt/bt_item_7.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Component/GeneralBattle/assets.py",
+      "rule": "I_BUFF_AWAKEN",
+      "file": "./tasks/Component/GeneralBattle/gb/gb_buff_awaken.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Component/GeneralBattle/assets.py",
+      "rule": "I_BUFF_SOUL",
+      "file": "./tasks/Component/GeneralBattle/gb/gb_buff_soul.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Component/GeneralBattle/assets.py",
+      "rule": "I_BUFF_GOLD_50",
+      "file": "./tasks/Component/GeneralBattle/gb/gb_buff_gold_50.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Component/GeneralBattle/assets.py",
+      "rule": "I_BUFF_GOLD_100",
+      "file": "./tasks/Component/GeneralBattle/gb/gb_buff_gold_100.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Component/GeneralBattle/assets.py",
+      "rule": "I_BUFF_EXP_50",
+      "file": "./tasks/Component/GeneralBattle/gb/gb_buff_exp_50.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Component/GeneralBattle/assets.py",
+      "rule": "I_BUFF_EXP_100",
+      "file": "./tasks/Component/GeneralBattle/gb/gb_buff_exp_100.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Component/GeneralInvite/assets.py",
+      "rule": "I_GI_BUFF",
+      "file": "./tasks/Component/GeneralInvite/gi/gi_gi_buff.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Component/ReplaceShikigami/assets.py",
+      "rule": "I_NEW",
+      "file": "./tasks/Component/ReplaceShikigami/rs/image_name.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/DailyTrifles/assets.py",
+      "rule": "I_SM_CONFIRM_2",
+      "file": "./tasks/DailyTrifles/summonRecall/sm_sm_confirm_2.png",
+      "upstream_missing": true,
+      "known_adapter": "shared SummonAssets.I_SM_CONFIRM_2",
+      "code_references": [
+        "tasks/Component/Summon/summon.py:122",
+        "tasks/Component/Summon/summon.py:123",
+        "tasks/DailyTrifles/script_task.py:139",
+        "tasks/DailyTrifles/script_task.py:140"
+      ],
+      "classification": "shared_rule_alias"
+    },
+    {
+      "source": "tasks/KekkaiActivation/assets.py",
+      "rule": "I_A_CARDS_REALM",
+      "file": "./tasks/KekkaiActivation/a/a_a_cards_realm.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/MysteryShop/assets.py",
+      "rule": "I_MS_TAIKO_6",
+      "file": "./tasks/MysteryShop/ms/ms_ms_taiko_6.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/MysteryShop/assets.py",
+      "rule": "I_MS_EXP",
+      "file": "./tasks/MysteryShop/ms/ms_ms_exp.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/MysteryShop/assets.py",
+      "rule": "I_MS_CHECK_TAIKO_6",
+      "file": "./tasks/MysteryShop/ms/ms_ms_check_taiko_6.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/MysteryShop/assets.py",
+      "rule": "I_MS_CHECK_EXP",
+      "file": "./tasks/MysteryShop/ms/ms_ms_check_exp.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/Restart/assets.py",
+      "rule": "I_LOGIN_SCROLL_CLOSE_AREA",
+      "file": "./tasks/Restart/login/login_scroll_close_area.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/SixRealms/assets.py",
+      "rule": "I_SKILL103",
+      "file": "./tasks/SixRealms/gate1/gate1_skill103.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/SixRealms/assets.py",
+      "rule": "I_SKILL104",
+      "file": "./tasks/SixRealms/gate1/gate1_skill104.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/SixRealms/assets.py",
+      "rule": "I_NPC_COMMON",
+      "file": "./tasks/SixRealms/l104/l104_npc_common.png",
+      "upstream_missing": true,
+      "known_adapter": null,
+      "code_references": [],
+      "classification": "no_attribute_reference_in_task_source"
+    },
+    {
+      "source": "tasks/WantedQuests/assets.py",
+      "rule": "I_WQ_FRIEND_1",
+      "file": "./tasks/WantedQuests/invite/invite_wq_friend_1.png",
+      "upstream_missing": true,
+      "known_adapter": "fixed-coordinate use; no template load",
+      "code_references": [
+        "tasks/WantedQuests/script_task.py:409"
+      ],
+      "classification": "coordinate_only"
+    },
+    {
+      "source": "tasks/WantedQuests/assets.py",
+      "rule": "I_WQ_FRIEND_2",
+      "file": "./tasks/WantedQuests/invite/invite_wq_friend_2.png",
+      "upstream_missing": true,
+      "known_adapter": "fixed-coordinate use; no template load",
+      "code_references": [
+        "tasks/WantedQuests/script_task.py:411"
+      ],
+      "classification": "coordinate_only"
+    },
+    {
+      "source": "tasks/WantedQuests/assets.py",
+      "rule": "I_WQ_FRIEND_3",
+      "file": "./tasks/WantedQuests/invite/invite_wq_friend_3.png",
+      "upstream_missing": true,
+      "known_adapter": "fixed-coordinate use; no template load",
+      "code_references": [
+        "tasks/WantedQuests/script_task.py:413"
+      ],
+      "classification": "coordinate_only"
+    },
+    {
+      "source": "tasks/WantedQuests/assets.py",
+      "rule": "I_WQ_FRIEND_4",
+      "file": "./tasks/WantedQuests/invite/invite_wq_friend_4.png",
+      "upstream_missing": true,
+      "known_adapter": "fixed-coordinate use; no template load",
+      "code_references": [
+        "tasks/WantedQuests/script_task.py:415"
+      ],
+      "classification": "coordinate_only"
+    },
+    {
+      "source": "tasks/WantedQuests/assets.py",
+      "rule": "I_WQ_FRIEND_5",
+      "file": "./tasks/WantedQuests/invite/invite_wq_friend_5.png",
+      "upstream_missing": true,
+      "known_adapter": "fixed-coordinate use; no template load",
+      "code_references": [
+        "tasks/WantedQuests/script_task.py:417"
+      ],
+      "classification": "coordinate_only"
+    }
+  ]
+}

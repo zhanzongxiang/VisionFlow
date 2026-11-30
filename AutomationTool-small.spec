@@ -24,6 +24,15 @@ hiddenimports += tmp_ret[2]
 # Keep the bundled fallback font so Chinese labels still render on a clean
 # Windows installation without relying on the host's font set.
 spec_root = Path.cwd()
+datas.append((str(spec_root / "onmyoji_pack"), "onmyoji_pack"))
+datas.append((str(spec_root / "assets/icons"), "assets/icons"))
+# The isolated CPython 3.10 worker runs these sources outside the frozen host.
+for worker_source in (
+    "onmyoji_worker.py", "onmyoji_full.py", "onmyoji_catalog.py",
+    "onmyoji_runtime.py", "onmyoji_schema.py", "onmyoji_environment.py", "visual_rules.py",
+):
+    datas.append((str(spec_root / worker_source), "onmyoji_worker_sources"))
+datas.append((str(spec_root / "tools/check_onmyoji_runtime.py"), "onmyoji_worker_sources/tools"))
 font_candidates = [
     spec_root / "assets/fonts/NotoSansSC-VF.ttf",
     Path("C:/Windows/Fonts/NotoSansSC-VF.ttf"),

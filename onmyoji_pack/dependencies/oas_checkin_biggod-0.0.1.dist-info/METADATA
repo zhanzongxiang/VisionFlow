@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: oas-checkin-biggod
+Version: 0.0.1
+Summary: Binary resources for OnmyojiAutoScript AutoCheckinBigGod task
+Author-email: runhey <2234044577@qq.com>
+License: MIT
+Project-URL: Homepage, https://github.com/runhey/OnmyojiAutoScript
+Requires-Python: >=3.10
